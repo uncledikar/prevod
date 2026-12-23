@@ -1,0 +1,122 @@
+{
+  "app": {
+    "name": "Prevod",
+    "tagline": "Traduce frases y memoriza palabras extranjeras"
+  },
+  "auth": {
+    "required": "Inicia sesión con Google para guardar tus diccionarios.",
+    "signInGoogle": "Entrar con Google",
+    "signOut": "Salir",
+    "account": "Cuenta"
+  },
+  "nav": {
+    "translate": "Traducir",
+    "dictionary": "Diccionario",
+    "train": "Entrenamiento",
+    "settings": "Ajustes",
+    "back": "Atrás"
+  },
+  "language": {
+    "title": "Lengua materna",
+    "toggle": "Idioma",
+    "hint": "Este es el idioma de la interfaz. Cada lengua materna tiene sus propios diccionarios.",
+    "pick": "Elige tu lengua materna"
+  },
+  "theme": {
+    "title": "Tema",
+    "toggle": "Cambiar tema",
+    "light": "Claro",
+    "dark": "Oscuro"
+  },
+  "translate": {
+    "title": "Traducir",
+    "source": "Palabra o frase",
+    "from": "Traducir de",
+    "sourceLang": "Idioma original",
+    "context": "Contexto",
+    "contextHint": "Añade una frase o situación si el sentido depende del contexto.",
+    "action": "Traducir",
+    "result": "Traducción",
+    "emptyResult": "Aquí aparecerá la traducción.",
+    "manualTitle": "Escribe la traducción",
+    "manualHint": "Modo MVP: escribe la traducción tú mismo. Más adelante este paso llamará a la IA.",
+    "variant": "Traducción",
+    "explanation": "Explicación (opcional)",
+    "example": "Ejemplo (opcional)",
+    "addVariant": "Añadir otra traducción",
+    "applyManual": "Mostrar traducción",
+    "addToDict": "Añadir al diccionario",
+    "sameLang": "Elige otro idioma original para guardar una palabra.",
+    "needResult": "Traduce primero y luego añade al diccionario.",
+    "saved": "Guardado en el diccionario",
+    "providerError": "No se pudo obtener la traducción."
+  },
+  "dict": {
+    "title": "Diccionario",
+    "sourceLang": "Idioma a estudiar",
+    "search": "Buscar",
+    "empty": "Aún no hay palabras en este diccionario",
+    "emptyHint": "Traduce una palabra a tu lengua materna y guárdala.",
+    "startTrain": "Empezar entrenamiento",
+    "translation": "Traducción",
+    "delete": "Eliminar del diccionario",
+    "deleteConfirm": "¿Eliminar esta palabra del diccionario?",
+    "exclude": "Excluir del entrenamiento",
+    "include": "Volver al entrenamiento",
+    "excluded": "Excluida del entrenamiento",
+    "noDicts": "Aún no hay diccionarios para esta lengua materna."
+  },
+  "train": {
+    "title": "Entrenamiento",
+    "pickLength": "Duración de la sesión",
+    "single": "Entrenamiento",
+    "short": "Corta · 10",
+    "optimal": "Óptima · 30",
+    "full": "Completa · {{count}}",
+    "prompt": "Traduce al {{lang}}",
+    "answer": "Tu traducción",
+    "check": "Comprobar",
+    "next": "Siguiente",
+    "finish": "Terminar entrenamiento",
+    "doneAction": "Ver resultado",
+    "correct": "Correcto",
+    "close": "Cerca, pero no exacto",
+    "wrong": "Incorrecto",
+    "expected": "Se esperaba",
+    "done": "Sesión terminada",
+    "score": "{{correct}} de {{total}} correctas",
+    "again": "Otra vez",
+    "needWords": "Primero añade palabras al diccionario y déjalas en estudio.",
+    "progress": "{{current}} de {{total}}",
+    "saveFailed": "No se pudieron guardar los resultados del entrenamiento.",
+    "retrySave": "Reintentar guardado"
+  },
+  "langs": {
+    "ru": "ruso",
+    "sr": "serbio",
+    "en": "inglés",
+    "fr": "francés",
+    "es": "español",
+    "zh": "chino",
+    "th": "tailandés"
+  },
+  "settings": {
+    "title": "Ajustes"
+  },
+  "common": {
+    "cancel": "Cancelar",
+    "ok": "OK",
+    "save": "Guardar",
+    "delete": "Eliminar",
+    "offlineTitle": "Sin conexión",
+    "offlineBody": "La aplicación puede abrirse, pero el inicio de sesión y la sincronización necesitan red.",
+    "loading": "Cargando…"
+  },
+  "saveModal": {
+    "title": "Elige traducciones",
+    "hint": "Puedes seleccionar varias traducciones para esta palabra.",
+    "confirm": "Guardar en el diccionario",
+    "saveFailed": "No se pudo guardar la palabra. Comprueba el acceso a la base e inténtalo de nuevo.",
+    "sessionLost": "La sesión no llegó a la base. Cierra sesión, entra de nuevo y vuelve a guardar."
+  }
+}

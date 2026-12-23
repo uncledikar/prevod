@@ -1,0 +1,122 @@
+{
+  "app": {
+    "name": "Prevod",
+    "tagline": "Translate phrases and remember foreign words"
+  },
+  "auth": {
+    "required": "Sign in with Google to keep your dictionaries.",
+    "signInGoogle": "Sign in with Google",
+    "signOut": "Sign out",
+    "account": "Account"
+  },
+  "nav": {
+    "translate": "Translate",
+    "dictionary": "Dictionary",
+    "train": "Training",
+    "settings": "Settings",
+    "back": "Back"
+  },
+  "language": {
+    "title": "Native language",
+    "toggle": "Language",
+    "hint": "This is the interface language. Each native language has its own dictionaries.",
+    "pick": "Choose your native language"
+  },
+  "theme": {
+    "title": "Theme",
+    "toggle": "Toggle theme",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "translate": {
+    "title": "Translate",
+    "source": "Word or phrase",
+    "from": "Translate from",
+    "sourceLang": "Original language",
+    "context": "Context",
+    "contextHint": "Add a sentence or situation if the meaning depends on context.",
+    "action": "Translate",
+    "result": "Translation",
+    "emptyResult": "The translation will appear here.",
+    "manualTitle": "Enter the translation",
+    "manualHint": "MVP mode: type the translation yourself. Later this step will call the AI.",
+    "variant": "Translation",
+    "explanation": "Explanation (optional)",
+    "example": "Example (optional)",
+    "addVariant": "Add another translation",
+    "applyManual": "Show translation",
+    "addToDict": "Add to dictionary",
+    "sameLang": "Choose a different original language to save a word.",
+    "needResult": "Translate first, then add to the dictionary.",
+    "saved": "Saved to the dictionary",
+    "providerError": "Could not get a translation."
+  },
+  "dict": {
+    "title": "Dictionary",
+    "sourceLang": "Language to study",
+    "search": "Search",
+    "empty": "No words in this dictionary yet",
+    "emptyHint": "Translate a word into your native language and save it.",
+    "startTrain": "Start training",
+    "translation": "Translation",
+    "delete": "Delete from dictionary",
+    "deleteConfirm": "Delete this word from the dictionary?",
+    "exclude": "Exclude from training",
+    "include": "Return to training",
+    "excluded": "Excluded from training",
+    "noDicts": "No dictionaries for this native language yet."
+  },
+  "train": {
+    "title": "Training",
+    "pickLength": "Session length",
+    "single": "Training",
+    "short": "Short · 10",
+    "optimal": "Optimal · 30",
+    "full": "Full · {{count}}",
+    "prompt": "Translate into {{lang}}",
+    "answer": "Your translation",
+    "check": "Check",
+    "next": "Next",
+    "finish": "End training",
+    "doneAction": "Show results",
+    "correct": "Correct",
+    "close": "Close, but not exact",
+    "wrong": "Not quite",
+    "expected": "Expected",
+    "done": "Session complete",
+    "score": "{{correct}} of {{total}} correct",
+    "again": "Train again",
+    "needWords": "Add words to the dictionary and keep them in study first.",
+    "progress": "{{current}} of {{total}}",
+    "saveFailed": "Could not save the training results.",
+    "retrySave": "Retry save"
+  },
+  "langs": {
+    "ru": "Russian",
+    "sr": "Serbian",
+    "en": "English",
+    "fr": "French",
+    "es": "Spanish",
+    "zh": "Chinese",
+    "th": "Thai"
+  },
+  "settings": {
+    "title": "Settings"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "ok": "OK",
+    "save": "Save",
+    "delete": "Delete",
+    "offlineTitle": "You are offline",
+    "offlineBody": "The app shell can open, but sign-in and dictionary sync need a network.",
+    "loading": "Loading…"
+  },
+  "saveModal": {
+    "title": "Choose translations",
+    "hint": "You can select more than one translation for this word.",
+    "confirm": "Save to dictionary",
+    "saveFailed": "Could not save the word. Check database access and try again.",
+    "sessionLost": "The sign-in session did not reach the database. Sign out, sign in again, then save once more."
+  }
+}

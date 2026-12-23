@@ -1,0 +1,122 @@
+{
+  "app": {
+    "name": "Prevod",
+    "tagline": "Prevod fraza i pamćenje stranih reči"
+  },
+  "auth": {
+    "required": "Prijavite se preko Google-a da biste čuvali rečnike.",
+    "signInGoogle": "Prijava preko Google-a",
+    "signOut": "Odjava",
+    "account": "Nalog"
+  },
+  "nav": {
+    "translate": "Prevod",
+    "dictionary": "Rečnik",
+    "train": "Vežba",
+    "settings": "Podešavanja",
+    "back": "Nazad"
+  },
+  "language": {
+    "title": "Maternji jezik",
+    "toggle": "Jezik",
+    "hint": "Ovo je jezik interfejsa. Svaki maternji jezik ima svoje rečnike.",
+    "pick": "Izaberite maternji jezik"
+  },
+  "theme": {
+    "title": "Tema",
+    "toggle": "Promeni temu",
+    "light": "Svetla",
+    "dark": "Tamna"
+  },
+  "translate": {
+    "title": "Prevod",
+    "source": "Reč ili fraza",
+    "from": "Prevedi sa",
+    "sourceLang": "Izvorni jezik",
+    "context": "Kontekst",
+    "contextHint": "Dodajte rečenicu ili situaciju ako značenje zavisi od konteksta.",
+    "action": "Prevedi",
+    "result": "Prevod",
+    "emptyResult": "Ovde će se pojaviti prevod.",
+    "manualTitle": "Unesite prevod",
+    "manualHint": "MVP režim: prevod unosite ručno. Kasnije će ovaj korak pozivati AI.",
+    "variant": "Prevod",
+    "explanation": "Objašnjenje (opciono)",
+    "example": "Primer (opciono)",
+    "addVariant": "Dodaj još jedan prevod",
+    "applyManual": "Prikaži prevod",
+    "addToDict": "Dodaj u rečnik",
+    "sameLang": "Izaberite drugi izvorni jezik da biste sačuvali reč.",
+    "needResult": "Prvo prevedite, zatim dodajte u rečnik.",
+    "saved": "Sačuvano u rečnik",
+    "providerError": "Prevod nije uspeo."
+  },
+  "dict": {
+    "title": "Rečnik",
+    "sourceLang": "Jezik za učenje",
+    "search": "Pretraga",
+    "empty": "U ovom rečniku još nema reči",
+    "emptyHint": "Prevedite reč na maternji jezik i sačuvajte je.",
+    "startTrain": "Počni vežbu",
+    "translation": "Prevod",
+    "delete": "Obriši iz rečnika",
+    "deleteConfirm": "Obrisati ovu reč iz rečnika?",
+    "exclude": "Isključi iz vežbe",
+    "include": "Vrati u vežbu",
+    "excluded": "Isključeno iz vežbe",
+    "noDicts": "Za ovaj maternji jezik još nema rečnika."
+  },
+  "train": {
+    "title": "Vežba",
+    "pickLength": "Dužina vežbe",
+    "single": "Vežba",
+    "short": "Kratka · 10",
+    "optimal": "Optimalna · 30",
+    "full": "Puna · {{count}}",
+    "prompt": "Prevedite na {{lang}}",
+    "answer": "Vaš prevod",
+    "check": "Proveri",
+    "next": "Dalje",
+    "finish": "Završi vežbu",
+    "doneAction": "Prikaži rezultat",
+    "correct": "Tačno",
+    "close": "Blizu, ali nije tačno",
+    "wrong": "Netačno",
+    "expected": "Očekivano",
+    "done": "Vežba je završena",
+    "score": "Tačno: {{correct}} od {{total}}",
+    "again": "Ponovo",
+    "needWords": "Prvo dodajte reči u rečnik i ostavite ih u učenju.",
+    "progress": "{{current}} od {{total}}",
+    "saveFailed": "Rezultati vežbe nisu sačuvani.",
+    "retrySave": "Ponovi čuvanje"
+  },
+  "langs": {
+    "ru": "ruski",
+    "sr": "srpski",
+    "en": "engleski",
+    "fr": "francuski",
+    "es": "španski",
+    "zh": "kineski",
+    "th": "tajlandski"
+  },
+  "settings": {
+    "title": "Podešavanja"
+  },
+  "common": {
+    "cancel": "Otkaži",
+    "ok": "U redu",
+    "save": "Sačuvaj",
+    "delete": "Obriši",
+    "offlineTitle": "Nema mreže",
+    "offlineBody": "Aplikacija može da se otvori, ali prijava i sinhronizacija rečnika zahtevaju mrežu.",
+    "loading": "Učitavanje…"
+  },
+  "saveModal": {
+    "title": "Izaberite prevode",
+    "hint": "Možete izabrati više prevoda za ovu reč.",
+    "confirm": "Sačuvaj u rečnik",
+    "saveFailed": "Reč nije sačuvana. Proverite pristup bazi i pokušajte ponovo.",
+    "sessionLost": "Sesija nije stigla do baze. Odjavite se, prijavite se ponovo i sačuvajte reč."
+  }
+}

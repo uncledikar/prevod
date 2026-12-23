@@ -1,0 +1,122 @@
+{
+  "app": {
+    "name": "Prevod",
+    "tagline": "翻译语句并记住外语单词"
+  },
+  "auth": {
+    "required": "使用 Google 登录以保存你的词典。",
+    "signInGoogle": "使用 Google 登录",
+    "signOut": "退出",
+    "account": "账户"
+  },
+  "nav": {
+    "translate": "翻译",
+    "dictionary": "词典",
+    "train": "练习",
+    "settings": "设置",
+    "back": "返回"
+  },
+  "language": {
+    "title": "母语",
+    "toggle": "语言",
+    "hint": "这是界面语言。每种母语都有各自的词典。",
+    "pick": "选择你的母语"
+  },
+  "theme": {
+    "title": "主题",
+    "toggle": "切换主题",
+    "light": "浅色",
+    "dark": "深色"
+  },
+  "translate": {
+    "title": "翻译",
+    "source": "单词或句子",
+    "from": "翻译自",
+    "sourceLang": "原文语言",
+    "context": "上下文",
+    "contextHint": "如果含义依赖语境，请补充句子或场景。",
+    "action": "翻译",
+    "result": "译文",
+    "emptyResult": "译文将显示在这里。",
+    "manualTitle": "输入译文",
+    "manualHint": "MVP 模式：请自行输入译文。之后这一步会调用 AI。",
+    "variant": "译文",
+    "explanation": "说明（可选）",
+    "example": "例句（可选）",
+    "addVariant": "再添加一条译文",
+    "applyManual": "显示译文",
+    "addToDict": "加入词典",
+    "sameLang": "请选择不同的原文语言才能保存单词。",
+    "needResult": "请先翻译，再加入词典。",
+    "saved": "已保存到词典",
+    "providerError": "无法获取译文。"
+  },
+  "dict": {
+    "title": "词典",
+    "sourceLang": "学习语言",
+    "search": "搜索",
+    "empty": "这个词典里还没有单词",
+    "emptyHint": "把单词翻译成母语并保存。",
+    "startTrain": "开始练习",
+    "translation": "译文",
+    "delete": "从词典中删除",
+    "deleteConfirm": "要从词典中删除这个单词吗？",
+    "exclude": "移出练习",
+    "include": "重新加入练习",
+    "excluded": "已移出练习",
+    "noDicts": "这种母语还没有词典。"
+  },
+  "train": {
+    "title": "练习",
+    "pickLength": "练习长度",
+    "single": "练习",
+    "short": "短 · 10",
+    "optimal": "适中 · 30",
+    "full": "完整 · {{count}}",
+    "prompt": "翻译成{{lang}}",
+    "answer": "你的译文",
+    "check": "检查",
+    "next": "下一题",
+    "finish": "结束练习",
+    "doneAction": "查看结果",
+    "correct": "正确",
+    "close": "接近，但不完全正确",
+    "wrong": "不正确",
+    "expected": "正确答案",
+    "done": "练习完成",
+    "score": "正确 {{correct}} / {{total}}",
+    "again": "再练一次",
+    "needWords": "请先把单词加入词典并保留在学习中。",
+    "progress": "{{current}} / {{total}}",
+    "saveFailed": "无法保存练习结果。",
+    "retrySave": "重新保存"
+  },
+  "langs": {
+    "ru": "俄语",
+    "sr": "塞尔维亚语",
+    "en": "英语",
+    "fr": "法语",
+    "es": "西班牙语",
+    "zh": "中文",
+    "th": "泰语"
+  },
+  "settings": {
+    "title": "设置"
+  },
+  "common": {
+    "cancel": "取消",
+    "ok": "好",
+    "save": "保存",
+    "delete": "删除",
+    "offlineTitle": "当前离线",
+    "offlineBody": "应用外壳可以打开，但登录和词典同步需要网络。",
+    "loading": "加载中…"
+  },
+  "saveModal": {
+    "title": "选择译文",
+    "hint": "可以为这个单词选择多条译文。",
+    "confirm": "保存到词典",
+    "saveFailed": "无法保存单词。请检查数据库权限后重试。",
+    "sessionLost": "登录会话没有传到数据库。请退出后重新登录，再保存一次。"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "app": {
+    "name": "Prevod",
+    "tagline": "Traduisez des phrases et retenez des mots étrangers"
+  },
+  "auth": {
+    "required": "Connectez-vous avec Google pour conserver vos dictionnaires.",
+    "signInGoogle": "Connexion avec Google",
+    "signOut": "Se déconnecter",
+    "account": "Compte"
+  },
+  "nav": {
+    "translate": "Traduction",
+    "dictionary": "Dictionnaire",
+    "train": "Entraînement",
+    "settings": "Réglages",
+    "back": "Retour"
+  },
+  "language": {
+    "title": "Langue maternelle",
+    "toggle": "Langue",
+    "hint": "C’est la langue de l’interface. Chaque langue maternelle a ses propres dictionnaires.",
+    "pick": "Choisissez votre langue maternelle"
+  },
+  "theme": {
+    "title": "Thème",
+    "toggle": "Changer de thème",
+    "light": "Clair",
+    "dark": "Sombre"
+  },
+  "translate": {
+    "title": "Traduction",
+    "source": "Mot ou phrase",
+    "from": "Traduire de",
+    "sourceLang": "Langue d’origine",
+    "context": "Contexte",
+    "contextHint": "Ajoutez une phrase ou une situation si le sens dépend du contexte.",
+    "action": "Traduire",
+    "result": "Traduction",
+    "emptyResult": "La traduction apparaîtra ici.",
+    "manualTitle": "Saisissez la traduction",
+    "manualHint": "Mode MVP : saisissez la traduction vous-même. Plus tard, cette étape appellera l’IA.",
+    "variant": "Traduction",
+    "explanation": "Explication (facultatif)",
+    "example": "Exemple (facultatif)",
+    "addVariant": "Ajouter une autre traduction",
+    "applyManual": "Afficher la traduction",
+    "addToDict": "Ajouter au dictionnaire",
+    "sameLang": "Choisissez une autre langue d’origine pour enregistrer un mot.",
+    "needResult": "Traduisez d’abord, puis ajoutez au dictionnaire.",
+    "saved": "Enregistré dans le dictionnaire",
+    "providerError": "Impossible d’obtenir une traduction."
+  },
+  "dict": {
+    "title": "Dictionnaire",
+    "sourceLang": "Langue à étudier",
+    "search": "Recherche",
+    "empty": "Aucun mot dans ce dictionnaire",
+    "emptyHint": "Traduisez un mot dans votre langue maternelle et enregistrez-le.",
+    "startTrain": "Commencer l’entraînement",
+    "translation": "Traduction",
+    "delete": "Supprimer du dictionnaire",
+    "deleteConfirm": "Supprimer ce mot du dictionnaire ?",
+    "exclude": "Exclure de l’entraînement",
+    "include": "Remettre dans l’entraînement",
+    "excluded": "Exclu de l’entraînement",
+    "noDicts": "Aucun dictionnaire pour cette langue maternelle."
+  },
+  "train": {
+    "title": "Entraînement",
+    "pickLength": "Durée de la session",
+    "single": "Entraînement",
+    "short": "Courte · 10",
+    "optimal": "Optimale · 30",
+    "full": "Complète · {{count}}",
+    "prompt": "Traduisez en {{lang}}",
+    "answer": "Votre traduction",
+    "check": "Vérifier",
+    "next": "Suivant",
+    "finish": "Terminer l’entraînement",
+    "doneAction": "Voir le résultat",
+    "correct": "Correct",
+    "close": "Proche, mais pas exact",
+    "wrong": "Incorrect",
+    "expected": "Attendu",
+    "done": "Session terminée",
+    "score": "{{correct}} sur {{total}} correctes",
+    "again": "Recommencer",
+    "needWords": "Ajoutez d’abord des mots au dictionnaire et gardez-les dans l’étude.",
+    "progress": "{{current}} sur {{total}}",
+    "saveFailed": "Impossible d’enregistrer les résultats de l’entraînement.",
+    "retrySave": "Réessayer l’enregistrement"
+  },
+  "langs": {
+    "ru": "russe",
+    "sr": "serbe",
+    "en": "anglais",
+    "fr": "français",
+    "es": "espagnol",
+    "zh": "chinois",
+    "th": "thaï"
+  },
+  "settings": {
+    "title": "Réglages"
+  },
+  "common": {
+    "cancel": "Annuler",
+    "ok": "OK",
+    "save": "Enregistrer",
+    "delete": "Supprimer",
+    "offlineTitle": "Hors ligne",
+    "offlineBody": "L’application peut s’ouvrir, mais la connexion et la synchro du dictionnaire nécessitent le réseau.",
+    "loading": "Chargement…"
+  },
+  "saveModal": {
+    "title": "Choisissez des traductions",
+    "hint": "Vous pouvez sélectionner plusieurs traductions pour ce mot.",
+    "confirm": "Enregistrer dans le dictionnaire",
+    "saveFailed": "Impossible d’enregistrer le mot. Vérifiez l’accès à la base et réessayez.",
+    "sessionLost": "La session n’a pas été transmise à la base. Déconnectez-vous, reconnectez-vous, puis enregistrez à nouveau."
+  }
+}

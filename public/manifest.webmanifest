@@ -1,0 +1,30 @@
+{
+  "name": "Prevod",
+  "short_name": "Prevod",
+  "description": "Translate phrases and remember foreign words",
+  "theme_color": "#1b4f72",
+  "background_color": "#f2f5f8",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "start_url": "/prevod/",
+  "scope": "/prevod/",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

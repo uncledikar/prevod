@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/prevod/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1b4f72" />
+    <meta name="description" content="Prevod — translate phrases and remember foreign words" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Prevod" />
+    <link rel="manifest" href="/prevod/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/prevod/icons/icon-192.png" />
+    <title>Prevod</title>
+    <style>
+      html, body {
+        min-height: 100%;
+        margin: 0;
+        background: #f2f5f8;
+        color: #1a2330;
+      }
+      html[data-theme='dark'], html[data-theme='dark'] body {
+        background: #10151c;
+        color: #e8eef4;
+      }
+      #root { min-height: 100dvh; }
+      .boot-splash {
+        box-sizing: border-box;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        padding: 24px;
+        font-family: 'Segoe UI', 'SF Pro Text', 'Roboto', 'Helvetica Neue', sans-serif;
+        background: inherit;
+        color: inherit;
+      }
+      .boot-brand {
+        margin: 0;
+        font-weight: 750;
+        letter-spacing: -0.02em;
+        font-size: 1.35rem;
+      }
+      .boot-spinner {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 2.5px solid rgba(27, 79, 114, 0.22);
+        border-top-color: #1b4f72;
+        animation: boot-spin 0.7s linear infinite;
+      }
+      html[data-theme='dark'] .boot-spinner {
+        border-color: rgba(232, 238, 244, 0.18);
+        border-top-color: #7eb6d9;
+      }
+      @keyframes boot-spin { to { transform: rotate(360deg); } }
+    </style>
+    <script>
+      (function () {
+        try {
+          var theme
+          var raw = localStorage.getItem('prevod.settings')
+          if (raw) {
+            var parsed = JSON.parse(raw)
+            if (parsed && (parsed.theme === 'light' || parsed.theme === 'dark')) theme = parsed.theme
+          }
+          if (!theme) {
+            theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          }
+          document.documentElement.dataset.theme = theme
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#10151c' : '#1b4f72')
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <div class="boot-splash" role="status" aria-live="polite" aria-label="Prevod">
+        <p class="boot-brand">Prevod</p>
+        <div class="boot-spinner" aria-hidden="true"></div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
