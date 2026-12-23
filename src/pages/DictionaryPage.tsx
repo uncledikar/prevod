@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   deleteEntry,
@@ -12,18 +12,29 @@ import { PageShell } from '../components/AppHeader'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import { WordActionsModal } from '../components/WordActionsModal'
 import { useLiveData } from '../hooks/useLiveData'
+import { useAuthStore } from '../store/authStore'
 import { useSettingsStore } from '../store/settingsStore'
 import { LANGS, type Lang } from '../types/models'
 import { compareSourceText, lastStudyLang, rememberDictionaryLang } from '../utils/languages'
+import { patchUiSession, readDictionaryUi } from '../utils/uiSession'
 
 export function DictionaryPage() {
   const { t } = useTranslation()
   const nativeLang = useSettingsStore((s) => s.language)
+  const userId = useAuthStore((s) => s.user?.id)
+  const restored = readDictionaryUi(userId)
   const cache = useLiveData(() => loadDictionaries(), [nativeLang])
   const [pickedLang, setPickedLang] = useState<Lang>(() => lastStudyLang(nativeLang))
-  const [query, setQuery] = useState('')
-  const [openId, setOpenId] = useState<string | null>(null)
+  const [query, setQuery] = useState(() => restored?.query ?? '')
+  const [openId, setOpenId] = useState<string | null>(() => restored?.openId ?? null)
   const [deleteId, setDeleteId] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (!userId) return
+    patchUiSession(userId, {
+      dictionary: { query, openId },
+    })
+  }, [userId, query, openId])
 
   const availableLangs = useMemo(() => {
     void cache

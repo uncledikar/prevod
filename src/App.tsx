@@ -4,6 +4,7 @@ import { AuthGate } from './components/AuthGate'
 import { BootSplash } from './components/BootSplash'
 import { OfflineNotice } from './components/OfflineNotice'
 import { RouteErrorBoundary } from './components/RouteErrorBoundary'
+import { SessionKeeper } from './components/SessionKeeper'
 import { useAuthStore } from './store/authStore'
 import { hydrateDictionaryCache } from './api/dictionaryCache'
 
@@ -48,6 +49,7 @@ export default function App() {
 
   return (
     <BrowserRouter basename={basename}>
+      <SessionKeeper />
       <OfflineNotice />
       <AppRoutes />
     </BrowserRouter>

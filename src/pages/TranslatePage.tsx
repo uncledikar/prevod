@@ -5,19 +5,15 @@ import { saveWordToDictionary } from '../api/dictionaries'
 import { LangSelect } from '../components/LangSelect'
 import { PageShell } from '../components/AppHeader'
 import { SaveWordModal } from '../components/SaveWordModal'
+import { useAuthStore } from '../store/authStore'
 import { useSettingsStore } from '../store/settingsStore'
 import type { Lang, TranslationVariant } from '../types/models'
 import { defaultSourceLang, lastTranslateLang, rememberTranslateLang } from '../utils/languages'
+import { patchUiSession, readTranslateUi, type TranslateDraftVariant } from '../utils/uiSession'
 
 const MAX_VARIANTS = 10
 
-type DraftVariant = {
-  translation: string
-  explanation: string
-  example: string
-  explanationOpen: boolean
-  exampleOpen: boolean
-}
+type DraftVariant = TranslateDraftVariant
 
 function emptyDraft(): DraftVariant {
   return { translation: '', explanation: '', example: '', explanationOpen: false, exampleOpen: false }
@@ -47,7 +43,9 @@ function toVariants(drafts: DraftVariant[]): TranslationVariant[] {
 export function TranslatePage() {
   const { t } = useTranslation()
   const nativeLang = useSettingsStore((s) => s.language)
+  const userId = useAuthStore((s) => s.user?.id)
   const provider = useMemo(() => getTranslationProvider(), [])
+  const restored = readTranslateUi(userId)
 
   const [pickedLang, setPickedLang] = useState<Lang>(() => lastTranslateLang(nativeLang))
   const sourceLang = pickedLang === nativeLang ? defaultSourceLang(nativeLang) : pickedLang
@@ -56,17 +54,32 @@ export function TranslatePage() {
     rememberTranslateLang(sourceLang)
   }, [sourceLang])
 
-  const [text, setText] = useState('')
-  const [context, setContext] = useState('')
-  const [contextOpen, setContextOpen] = useState(false)
+  const [text, setText] = useState(() => restored?.text ?? '')
+  const [context, setContext] = useState(() => restored?.context ?? '')
+  const [contextOpen, setContextOpen] = useState(() => restored?.contextOpen ?? false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [manualOpen, setManualOpen] = useState(false)
-  const [drafts, setDrafts] = useState<DraftVariant[]>([emptyDraft()])
-  const [variants, setVariants] = useState<TranslationVariant[]>([])
-  const [saveOpen, setSaveOpen] = useState(false)
+  const [manualOpen, setManualOpen] = useState(() => restored?.manualOpen ?? false)
+  const [drafts, setDrafts] = useState<DraftVariant[]>(() => restored?.drafts ?? [emptyDraft()])
+  const [variants, setVariants] = useState<TranslationVariant[]>(() => restored?.variants ?? [])
+  const [saveOpen, setSaveOpen] = useState(() => restored?.saveOpen ?? false)
   const [saveError, setSaveError] = useState<string | null>(null)
   const [saved, setSaved] = useState(false)
+
+  useEffect(() => {
+    if (!userId) return
+    patchUiSession(userId, {
+      translate: {
+        text,
+        context,
+        contextOpen,
+        manualOpen,
+        drafts,
+        variants,
+        saveOpen,
+      },
+    })
+  }, [userId, text, context, contextOpen, manualOpen, drafts, variants, saveOpen])
 
   const canSave = variants.length > 0 && sourceLang !== nativeLang
 

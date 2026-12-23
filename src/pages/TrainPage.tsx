@@ -4,8 +4,10 @@ import { useTranslation } from 'react-i18next'
 import { loadDictionaries, recordReviews, studyItemsFor } from '../api/dictionaries'
 import { PageShell } from '../components/AppHeader'
 import { useLiveData } from '../hooks/useLiveData'
+import { useAuthStore } from '../store/authStore'
 import { useSettingsStore } from '../store/settingsStore'
 import { isLang, lastStudyLang, LANG_FLAGS, rememberStudyLang } from '../utils/languages'
+import { patchUiSession, readTrainUi } from '../utils/uiSession'
 import { scoreTranslation } from '../utils/scoring'
 import {
   pickTrainingItems,
@@ -28,9 +30,11 @@ type SessionReview = {
 export function TrainPage() {
   const { t } = useTranslation()
   const nativeLang = useSettingsStore((s) => s.language)
+  const userId = useAuthStore((s) => s.user?.id)
   const [params] = useSearchParams()
   const langParam = params.get('lang')
   const sourceLang = isLang(langParam) && langParam !== nativeLang ? langParam : lastStudyLang(nativeLang)
+  const restored = readTrainUi(userId, nativeLang, sourceLang)
 
   useEffect(() => {
     rememberStudyLang(sourceLang)
@@ -45,21 +49,59 @@ export function TrainPage() {
   }, [cache, nativeLang, sourceLang])
   const options = useMemo(() => trainSessionOptions(pool.length), [pool.length])
 
-  const [started, setStarted] = useState(false)
-  const [cards, setCards] = useState<SessionCard[]>([])
-  const [index, setIndex] = useState(0)
-  const [answer, setAnswer] = useState('')
-  const [feedback, setFeedback] = useState<{ similarity: number; expected: string } | null>(null)
-  const [correctCount, setCorrectCount] = useState(0)
-  const [done, setDone] = useState(false)
+  const [started, setStarted] = useState(() => restored?.started ?? false)
+  const [cards, setCards] = useState<SessionCard[]>(() => restored?.cards ?? [])
+  const [index, setIndex] = useState(() => restored?.index ?? 0)
+  const [answer, setAnswer] = useState(() => restored?.answer ?? '')
+  const [feedback, setFeedback] = useState<{ similarity: number; expected: string } | null>(
+    () => restored?.feedback ?? null,
+  )
+  const [correctCount, setCorrectCount] = useState(() => restored?.correctCount ?? 0)
+  const [done, setDone] = useState(() => restored?.done ?? false)
   const [saving, setSaving] = useState(false)
-  const [saveError, setSaveError] = useState<string | null>(null)
-  const [reviews, setReviews] = useState<SessionReview[]>([])
-  const [persisted, setPersisted] = useState(false)
+  const [saveError, setSaveError] = useState<string | null>(() => restored?.saveError ?? null)
+  const [reviews, setReviews] = useState<SessionReview[]>(() => restored?.reviews ?? [])
+  const [persisted, setPersisted] = useState(() => restored?.persisted ?? false)
   const [studyKey, setStudyKey] = useState(`${nativeLang}:${sourceLang}`)
-  const [aborted, setAborted] = useState(false)
+  const [aborted, setAborted] = useState(() => restored?.aborted ?? false)
   const onlyOneOption = options.length === 1
   const currentStudyKey = `${nativeLang}:${sourceLang}`
+
+  useEffect(() => {
+    if (!userId) return
+    patchUiSession(userId, {
+      train: {
+        nativeLang,
+        sourceLang,
+        started,
+        cards,
+        index,
+        answer,
+        feedback,
+        correctCount,
+        done,
+        reviews,
+        persisted,
+        aborted,
+        saveError,
+      },
+    })
+  }, [
+    userId,
+    nativeLang,
+    sourceLang,
+    started,
+    cards,
+    index,
+    answer,
+    feedback,
+    correctCount,
+    done,
+    reviews,
+    persisted,
+    aborted,
+    saveError,
+  ])
 
   function resetSession() {
     setReviews([])

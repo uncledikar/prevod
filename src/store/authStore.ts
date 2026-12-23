@@ -10,6 +10,7 @@ import {
   restorePersistedSession,
 } from '../api/auth'
 import { clearCachedProfile, rememberUserProfile } from '../utils/profileCache'
+import { clearUiSession } from '../utils/uiSession'
 import { isOffline, withTimeout } from '../utils/network'
 import { bumpData } from './dataStore'
 
@@ -18,6 +19,7 @@ const AUTH_BOOT_MS = 2500
 function clearAllCaches() {
   clearDictionaryCache()
   clearCachedProfile()
+  clearUiSession()
 }
 
 function sessionFromUnknown(session: Session | null | undefined): Session | null {
