@@ -312,7 +312,7 @@ export function TranslatePage() {
           ) : null}
           <button
             type="button"
-            className="btn btn-primary btn-block"
+            className="btn btn-primary btn-block manual-apply"
             disabled={toVariants(drafts).length === 0}
             onClick={applyManual}
           >
@@ -345,7 +345,7 @@ export function TranslatePage() {
             ) : (
               <button
                 type="button"
-                className="btn btn-secondary btn-block"
+                className="btn btn-primary btn-block"
                 disabled={!canSave || busy}
                 onClick={() => {
                   setSaveError(null)

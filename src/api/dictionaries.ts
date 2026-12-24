@@ -16,7 +16,7 @@ import {
 import { supabase } from '../lib/supabase'
 import { bumpData } from '../store/dataStore'
 import { createId } from '../utils/id'
-import { isLang, normalizeSourceText } from '../utils/languages'
+import { capitalizeFirstWord, isLang, normalizeSourceText } from '../utils/languages'
 import { applyKnowledgeScore } from '../utils/scoring'
 
 type DictRow = {
@@ -290,10 +290,10 @@ export async function saveWordToDictionary(input: {
   if (input.nativeLang === input.sourceLang) {
     throw new Error('Cannot save a word into a dictionary of the same language')
   }
-  const sourceText = input.sourceText.trim()
+  const sourceText = capitalizeFirstWord(input.sourceText)
   const variants = input.variants
     .map((variant) => ({
-      translation: variant.translation.trim(),
+      translation: capitalizeFirstWord(variant.translation),
       explanation: variant.explanation?.trim() || undefined,
       examples: (variant.examples ?? []).map((item) => item.trim()).filter(Boolean),
     }))
@@ -308,9 +308,9 @@ export async function saveWordToDictionary(input: {
   )
 
   const now = Date.now()
-  const entry: DictionaryEntry =
-    existing ??
-    ({
+  const entry: DictionaryEntry = existing
+    ? { ...existing, sourceText, updatedAt: now }
+    : ({
       id: createId(),
       dictionaryId: dict.id,
       sourceText,
@@ -350,7 +350,7 @@ export async function saveWordToDictionary(input: {
   patchDictionaryCache((current) => ({
     ...current,
     entries: existing
-      ? current.entries.map((row) => (row.id === entry.id ? { ...row, updatedAt: now } : row))
+      ? current.entries.map((row) => (row.id === entry.id ? entry : row))
       : [...current.entries, entry],
     translations: [...current.translations, ...translations],
   }))

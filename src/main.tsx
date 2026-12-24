@@ -10,7 +10,7 @@ import { useAuthStore } from './store/authStore'
 function registerServiceWorker() {
   if (!('serviceWorker' in navigator)) return
   const swUrl = `${import.meta.env.BASE_URL}sw.js`
-  window.addEventListener('load', () => {
+  const register = () => {
     void navigator.serviceWorker.register(swUrl).then((registration) => {
       const ping = () => {
         void registration.update()
@@ -20,7 +20,9 @@ function registerServiceWorker() {
       })
       window.setInterval(ping, 60 * 60 * 1000)
     })
-  })
+  }
+  if (document.readyState === 'complete') register()
+  else window.addEventListener('load', register)
 }
 
 registerServiceWorker()

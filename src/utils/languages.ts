@@ -85,6 +85,18 @@ export function rememberDictionaryLang(lang: Lang): void {
   rememberTranslateLang(lang)
 }
 
+export function capitalizeFirstWord(text: string): string {
+  const trimmed = text.trim()
+  const chars = [...trimmed]
+  for (let i = 0; i < chars.length; i += 1) {
+    if (/\p{L}/u.test(chars[i])) {
+      chars[i] = chars[i].toLocaleUpperCase()
+      break
+    }
+  }
+  return chars.join('')
+}
+
 export function normalizeSourceText(text: string): string {
   return text.trim().replace(/\s+/g, ' ').toLocaleLowerCase()
 }

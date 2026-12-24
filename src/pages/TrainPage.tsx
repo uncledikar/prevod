@@ -308,10 +308,13 @@ export function TrainPage() {
             </p>
             <h2 className="card-title train-prompt">{card.prompt}</h2>
           </article>
-          <div className="field">
+          <div className="field train-answer-field">
             <label htmlFor="train-answer">{t('train.answer')}</label>
             <input
               id="train-answer"
+              className={
+                feedback ? (feedback.similarity >= 0.8 ? 'is-ok' : 'is-bad') : undefined
+              }
               value={answer}
               autoCapitalize="off"
               autoCorrect="off"
@@ -325,24 +328,6 @@ export function TrainPage() {
               }}
               disabled={!!feedback || saving}
             />
-          </div>
-          <div className="train-feedback-slot">
-            {feedback ? (
-              <div className={`card feedback ${feedback.similarity >= 0.8 ? 'is-ok' : feedback.similarity >= 0.6 ? 'is-close' : 'is-bad'}`}>
-                <p className="card-title">
-                  {feedback.similarity >= 0.8
-                    ? t('train.correct')
-                    : feedback.similarity >= 0.6
-                      ? t('train.close')
-                      : t('train.wrong')}
-                </p>
-                {feedback.similarity < 0.8 ? (
-                  <p className="meta">
-                    {t('train.expected')}: {feedback.expected}
-                  </p>
-                ) : null}
-              </div>
-            ) : null}
           </div>
           {saveError ? <p className="meta">{saveError}</p> : null}
           {feedback ? (

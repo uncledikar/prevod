@@ -5,6 +5,25 @@ import react from '@vitejs/plugin-react'
 
 const BASE = '/prevod/'
 
+/** Let the inline splash paint before the hashed CSS arrives. */
+function instantShell(): Plugin {
+  return {
+    name: 'instant-shell',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html) {
+        return html.replace(/<link rel="stylesheet"([^>]*?)>/g, (_match, attrs: string) => {
+          return (
+            `<link rel="stylesheet"${attrs} media="print" onload="this.media='all'">` +
+            `<noscript><link rel="stylesheet"${attrs}></noscript>`
+          )
+        })
+      },
+    },
+  }
+}
+
 /** Emit a service worker that precaches the built app shell + hashed assets. */
 function prevodServiceWorker(): Plugin {
   return {
@@ -75,23 +94,31 @@ async function cacheFirst(request) {
   }
 }
 
-async function networkFirst(request) {
-  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-  const timer = controller ? setTimeout(() => controller.abort(), 3500) : null;
-  try {
-    const response = await fetch(request, controller ? { signal: controller.signal } : undefined);
-    if (timer) clearTimeout(timer);
-    if (response.ok) {
-      const cache = await caches.open(CACHE);
-      void cache.put(request, response.clone());
-    }
-    return response;
-  } catch {
-    if (timer) clearTimeout(timer);
-    const cached = await caches.match(request);
-    if (cached) return cached;
-    return caches.match('${BASE}index.html');
+async function navigateFromCache(request) {
+  const cache = await caches.open(CACHE);
+  const cached =
+    (await cache.match(request)) ||
+    (await cache.match('${BASE}index.html')) ||
+    (await cache.match('${BASE}'));
+
+  const refresh = fetch(request)
+    .then(async (response) => {
+      if (response && (response.ok || response.status === 404)) {
+        await cache.put('${BASE}index.html', response.clone());
+        await cache.put('${BASE}', response.clone());
+      }
+      return response;
+    })
+    .catch(() => null);
+
+  if (cached) {
+    void refresh;
+    return cached;
   }
+
+  const fresh = await refresh;
+  if (fresh) return fresh;
+  return (await cache.match('${BASE}index.html')) || Response.error();
 }
 
 self.addEventListener('fetch', (event) => {
@@ -126,7 +153,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (request.mode === 'navigate' || request.headers.get('accept')?.includes('text/html')) {
-    event.respondWith(networkFirst(request));
+    event.respondWith(navigateFromCache(request));
   }
 });
 `
@@ -160,5 +187,5 @@ export default defineConfig({
       },
     },
   },
-  plugins: [react(), prevodServiceWorker()],
+  plugins: [react(), instantShell(), prevodServiceWorker()],
 })

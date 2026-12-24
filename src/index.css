@@ -701,24 +701,28 @@ button {
   margin: 0;
 }
 
-.train-feedback-slot {
-  min-height: 96px;
+.train-answer-field {
+  margin-bottom: 0;
 }
 
-.train-feedback-slot .feedback {
-  min-height: 96px;
-}
-
-.feedback.is-ok {
+.train-answer-field input.is-ok,
+.train-answer-field input.is-ok:disabled {
   background: var(--ok-soft);
+  border-color: var(--ok);
+  color: var(--text);
+  opacity: 1;
 }
 
-.feedback.is-close {
-  background: var(--accent-soft);
-}
-
-.feedback.is-bad {
+.train-answer-field input.is-bad,
+.train-answer-field input.is-bad:disabled {
   background: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--text);
+  opacity: 1;
+}
+
+.manual-apply {
+  margin-top: 12px;
 }
 
 .topbar {
