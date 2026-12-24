@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { loadDictionaries, recordReviews, studyItemsFor } from '../api/dictionaries'
 import { PageShell } from '../components/AppHeader'
 import { useLiveData } from '../hooks/useLiveData'
+import { useTrainKeyboardLock } from '../hooks/useTrainKeyboardLock'
 import { useAuthStore } from '../store/authStore'
 import { useSettingsStore } from '../store/settingsStore'
 import { isLang, lastStudyLang, LANG_FLAGS, rememberStudyLang } from '../utils/languages'
@@ -66,6 +67,7 @@ export function TrainPage() {
   const [aborted, setAborted] = useState(() => restored?.aborted ?? false)
   const onlyOneOption = options.length === 1
   const currentStudyKey = `${nativeLang}:${sourceLang}`
+  useTrainKeyboardLock(started && !done && cards.length > 0)
 
   useEffect(() => {
     if (!userId) return

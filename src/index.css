@@ -667,6 +667,10 @@ button {
   font-size: 0.85rem;
 }
 
+.train-page {
+  overflow-anchor: none;
+}
+
 .train-page .app-header {
   margin-bottom: 8px;
 }
