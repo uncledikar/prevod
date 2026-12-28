@@ -53,16 +53,25 @@ export type TrainUiState = {
   saveError: string | null
 }
 
+export type StudyUiState = {
+  nativeLang: Lang
+  sourceLang: Lang
+  order: string[]
+  index: number
+  stopped: boolean
+}
+
 export type UiSession = {
   userId: string
   path: string
   translate?: TranslateUiState
   dictionary?: DictionaryUiState
   train?: TrainUiState | null
+  study?: StudyUiState | null
   scrollByPath?: Record<string, number>
 }
 
-const APP_PATHS = new Set(['/', '/dictionary', '/train', '/settings'])
+const APP_PATHS = new Set(['/', '/dictionary', '/train', '/study', '/settings'])
 
 function emptyDraft(): TranslateDraftVariant {
   return { translation: '', explanation: '', example: '', explanationOpen: false, exampleOpen: false }
@@ -72,9 +81,9 @@ export function sanitizeAppPath(path: string): string {
   try {
     const url = new URL(path, 'https://prevod.local')
     if (!APP_PATHS.has(url.pathname)) return '/'
-    if (url.pathname === '/train') {
+    if (url.pathname === '/train' || url.pathname === '/study') {
       const lang = url.searchParams.get('lang')
-      return isLang(lang) ? `/train?lang=${lang}` : '/train'
+      return isLang(lang) ? `${url.pathname}?lang=${lang}` : url.pathname
     }
     return url.pathname
   } catch {
@@ -204,6 +213,24 @@ function parseTrain(value: unknown): TrainUiState | null | undefined {
   }
 }
 
+function parseStudy(value: unknown): StudyUiState | null | undefined {
+  if (value === null) return null
+  if (!value || typeof value !== 'object') return undefined
+  const row = value as Record<string, unknown>
+  if (!isLang(row.nativeLang) || !isLang(row.sourceLang)) return undefined
+  const order = Array.isArray(row.order)
+    ? row.order.filter((id): id is string => typeof id === 'string' && id.length > 0)
+    : []
+  if (order.length === 0) return null
+  return {
+    nativeLang: row.nativeLang,
+    sourceLang: row.sourceLang,
+    order,
+    index: Math.min(Math.max(0, Math.floor(asNumber(row.index))), order.length - 1),
+    stopped: asBoolean(row.stopped),
+  }
+}
+
 function parseScroll(value: unknown): Record<string, number> | undefined {
   if (!value || typeof value !== 'object') return undefined
   const next: Record<string, number> = {}
@@ -225,6 +252,7 @@ function parseSession(raw: unknown): UiSession | null {
     translate: parseTranslate(row.translate),
     dictionary: parseDictionary(row.dictionary),
     train: parseTrain(row.train),
+    study: parseStudy(row.study),
     scrollByPath: parseScroll(row.scrollByPath),
   }
 }
@@ -288,4 +316,19 @@ export function readTrainUi(
   if (!train) return null
   if (train.nativeLang !== nativeLang || train.sourceLang !== sourceLang) return null
   return train
+}
+
+export function readStudyUi(
+  userId: string | undefined | null,
+  nativeLang: Lang,
+  sourceLang: Lang,
+): StudyUiState | null {
+  const study = readUiSession(userId)?.study
+  if (!study) return null
+  if (study.nativeLang !== nativeLang || study.sourceLang !== sourceLang) return null
+  return study
+}
+
+export function studiedIds(study: StudyUiState | null): string[] {
+  return study ? study.order.slice(0, study.index + 1) : []
 }

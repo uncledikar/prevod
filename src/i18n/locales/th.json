@@ -13,6 +13,7 @@
     "translate": "แปล",
     "dictionary": "พจนานุกรม",
     "train": "ฝึก",
+    "study": "เรียน",
     "settings": "การตั้งค่า",
     "back": "กลับ"
   },
@@ -68,28 +69,30 @@
   },
   "train": {
     "title": "ฝึก",
-    "pickLength": "ความยาวของการฝึก",
-    "single": "ฝึก",
-    "short": "สั้น · 10",
-    "optimal": "พอดี · 30",
-    "full": "เต็ม · {{count}}",
     "prompt": "แปลเป็น{{lang}}",
     "answer": "คำแปลของคุณ",
     "check": "ตรวจ",
-    "next": "ถัดไป",
     "finish": "จบการฝึก",
-    "doneAction": "ดูผล",
     "correct": "ถูกต้อง",
     "close": "ใกล้เคียง แต่ยังไม่ตรง",
     "wrong": "ไม่ถูกต้อง",
     "expected": "คำตอบที่ถูก",
     "done": "จบการฝึกแล้ว",
-    "score": "ถูก {{correct}} จาก {{total}}",
     "again": "ฝึกอีกครั้ง",
     "needWords": "เพิ่มคำในพจนานุกรมและคงไว้ในการเรียนก่อน",
-    "progress": "{{current}} จาก {{total}}",
     "saveFailed": "บันทึกผลการฝึกไม่สำเร็จ",
-    "retrySave": "บันทึกอีกครั้ง"
+    "retrySave": "บันทึกอีกครั้ง",
+    "studiedOnly": "เฉพาะคำที่เรียนแล้ว",
+    "wholeDictionary": "ทั้งพจนานุกรม",
+    "counter": "ถูก {{correct}}, ผิด {{wrong}}"
+  },
+  "study": {
+    "title": "เรียน",
+    "next": "ถัดไป",
+    "stop": "หยุด",
+    "startTrain": "เริ่มฝึกไหม?",
+    "again": "เรียนต่อ",
+    "learned_other": "คุณเรียนไป {{count}} คำ"
   },
   "langs": {
     "ru": "ภาษารัสเซีย",

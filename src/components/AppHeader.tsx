@@ -48,6 +48,26 @@ function BrainIcon() {
   )
 }
 
+function BulbIcon() {
+  return (
+    <svg className="header-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none">
+      <path
+        d="M9.5 16.5v-1.2c0-.7-.3-1.3-.8-1.8A4.8 4.8 0 1 1 15.3 13.5c-.5.5-.8 1.1-.8 1.8v1.2Z"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+      <path d="M10 19.5h4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path
+        d="M12 1.5v1.3M4.6 4.6l.9.9M19.4 4.6l-.9.9M2.2 10.5h1.3M20.5 10.5h1.3"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
+
 function GearIcon() {
   return (
     <svg className="header-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none">
@@ -97,6 +117,14 @@ export function AppHeader({ title, pageActions }: Omit<Props, 'children' | 'clas
             aria-label={t('nav.train')}
           >
             <BrainIcon />
+          </NavLink>
+          <NavLink
+            to={`/study?lang=${trainLang}`}
+            className={({ isActive }) => `icon-btn ${isActive ? 'icon-btn-accent' : ''}`}
+            title={t('nav.study')}
+            aria-label={t('nav.study')}
+          >
+            <BulbIcon />
           </NavLink>
           <NavLink
             to="/settings"

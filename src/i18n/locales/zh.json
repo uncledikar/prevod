@@ -13,6 +13,7 @@
     "translate": "翻译",
     "dictionary": "词典",
     "train": "练习",
+    "study": "学习",
     "settings": "设置",
     "back": "返回"
   },
@@ -68,28 +69,30 @@
   },
   "train": {
     "title": "练习",
-    "pickLength": "练习长度",
-    "single": "练习",
-    "short": "短 · 10",
-    "optimal": "适中 · 30",
-    "full": "完整 · {{count}}",
     "prompt": "翻译成{{lang}}",
     "answer": "你的译文",
     "check": "检查",
-    "next": "下一题",
     "finish": "结束练习",
-    "doneAction": "查看结果",
     "correct": "正确",
     "close": "接近，但不完全正确",
     "wrong": "不正确",
     "expected": "正确答案",
     "done": "练习完成",
-    "score": "正确 {{correct}} / {{total}}",
     "again": "再练一次",
     "needWords": "请先把单词加入词典并保留在学习中。",
-    "progress": "{{current}} / {{total}}",
     "saveFailed": "无法保存练习结果。",
-    "retrySave": "重新保存"
+    "retrySave": "重新保存",
+    "studiedOnly": "仅已学单词",
+    "wholeDictionary": "整个词典",
+    "counter": "正确 {{correct}}，错误 {{wrong}}"
+  },
+  "study": {
+    "title": "学习",
+    "next": "下一个",
+    "stop": "停止",
+    "startTrain": "开始练习？",
+    "again": "继续学习",
+    "learned_other": "你学习了 {{count}} 个单词。"
   },
   "langs": {
     "ru": "俄语",

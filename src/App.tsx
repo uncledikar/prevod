@@ -15,6 +15,7 @@ const DictionaryPage = lazy(() =>
   import('./pages/DictionaryPage').then((m) => ({ default: m.DictionaryPage })),
 )
 const TrainPage = lazy(() => import('./pages/TrainPage').then((m) => ({ default: m.TrainPage })))
+const StudyPage = lazy(() => import('./pages/StudyPage').then((m) => ({ default: m.StudyPage })))
 const SettingsPage = lazy(() =>
   import('./pages/SettingsPage').then((m) => ({ default: m.SettingsPage })),
 )
@@ -32,6 +33,7 @@ function AppRoutes() {
           <Route path="/" element={<TranslatePage />} />
           <Route path="/dictionary" element={<DictionaryPage />} />
           <Route path="/train" element={<TrainPage />} />
+          <Route path="/study" element={<StudyPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

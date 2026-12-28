@@ -761,6 +761,89 @@ button {
   }
 }
 
+.train-option:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.study-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.study-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.study-card {
+  padding-bottom: 20px;
+}
+
+.study-translations {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.study-translation {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.train-page .study-note {
+  display: block;
+  margin-top: 4px;
+}
+
+.study-example {
+  font-style: italic;
+}
+
+.study-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.study-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.study-train-link {
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 380px) {
+  .app-header-bar {
+    gap: 6px;
+  }
+
+  .app-header-actions .icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .app-header-bar > .auth-avatar-btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+
 .manual-apply {
   margin-top: 12px;
 }

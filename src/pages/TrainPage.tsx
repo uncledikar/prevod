@@ -8,7 +8,7 @@ import { useTrainKeyboardLock } from '../hooks/useTrainKeyboardLock'
 import { useAuthStore } from '../store/authStore'
 import { useSettingsStore } from '../store/settingsStore'
 import { isLang, lastStudyLang, LANG_FLAGS, rememberStudyLang } from '../utils/languages'
-import { patchUiSession, readTrainUi } from '../utils/uiSession'
+import { patchUiSession, readStudyUi, readTrainUi, studiedIds } from '../utils/uiSession'
 import { scoreTranslation } from '../utils/scoring'
 import {
   pickTrainingItems,
@@ -51,7 +51,11 @@ export function TrainPage() {
       (item) => item.entry.inStudy && item.translations.length,
     )
   }, [cache, nativeLang, sourceLang])
-  const options = useMemo(() => trainSessionOptions(pool.length), [pool.length])
+  const options = useMemo(
+    () => trainSessionOptions(pool, studiedIds(readStudyUi(userId, nativeLang, sourceLang))),
+    [pool, userId, nativeLang, sourceLang],
+  )
+  const primaryOption = options.find((option) => option.items.length > 0)
 
   const [started, setStarted] = useState(() => restored?.started ?? false)
   const [cards, setCards] = useState<SessionCard[]>(() => restored?.cards ?? [])
@@ -67,12 +71,11 @@ export function TrainPage() {
   const [reviews, setReviews] = useState<SessionReview[]>(() => restored?.reviews ?? [])
   const [persisted, setPersisted] = useState(() => restored?.persisted ?? false)
   const [studyKey, setStudyKey] = useState(`${nativeLang}:${sourceLang}`)
-  const [aborted, setAborted] = useState(() => restored?.aborted ?? false)
-  const onlyOneOption = options.length === 1
   const currentStudyKey = `${nativeLang}:${sourceLang}`
   const answerRef = useRef<HTMLInputElement>(null)
   const allowLeaveRef = useRef(false)
   const advancingRef = useRef(false)
+  const persistingRef = useRef(false)
   useTrainKeyboardLock(started && !done && cards.length > 0)
 
   useEffect(() => {
@@ -90,7 +93,7 @@ export function TrainPage() {
         done,
         reviews,
         persisted,
-        aborted,
+        aborted: false,
         saveError,
       },
     })
@@ -107,7 +110,6 @@ export function TrainPage() {
     done,
     reviews,
     persisted,
-    aborted,
     saveError,
   ])
 
@@ -123,19 +125,15 @@ export function TrainPage() {
     setDone(false)
     setSaving(false)
     setSaveError(null)
-    setAborted(false)
   }
 
-  function cardsFor(nextLength: number): SessionCard[] {
-    return pickTrainingItems(pool, nextLength).map((item) => ({
+  function start(option: TrainOption) {
+    const nextCards: SessionCard[] = pickTrainingItems(option.items).map((item) => ({
       entryId: item.entry.id,
       prompt: promptTranslation(item),
       expected: item.entry.sourceText,
     }))
-  }
-
-  function start(nextLength: number) {
-    const nextCards = cardsFor(nextLength)
+    if (nextCards.length === 0) return
     setReviews([])
     setPersisted(false)
     setStarted(true)
@@ -144,25 +142,17 @@ export function TrainPage() {
     setAnswer('')
     setFeedback(null)
     setCorrectCount(0)
-    setDone(nextCards.length === 0)
+    setDone(false)
     setSaving(false)
     setSaveError(null)
-    setAborted(false)
-  }
-
-  function restartOrChoose() {
-    if (onlyOneOption) start(options[0].length)
-    else resetSession()
   }
 
   function finishTraining() {
-    if (onlyOneOption) {
-      setAborted(true)
-      setDone(true)
-      setSaveError(null)
-      return
-    }
-    resetSession()
+    if (done || saving) return
+    advancingRef.current = true
+    setFeedback(null)
+    setDone(true)
+    void persistCompletedSession(reviews)
   }
 
   if (studyKey !== currentStudyKey) {
@@ -178,25 +168,11 @@ export function TrainPage() {
     setDone(false)
     setSaving(false)
     setSaveError(null)
-    setAborted(false)
-  } else if (cache !== undefined && onlyOneOption && pool.length > 0 && !started && !done) {
-    const nextCards = cardsFor(options[0].length)
-    setReviews([])
-    setPersisted(false)
-    setStarted(true)
-    setCards(nextCards)
-    setIndex(0)
-    setAnswer('')
-    setFeedback(null)
-    setCorrectCount(0)
-    setDone(nextCards.length === 0)
-    setSaving(false)
-    setSaveError(null)
-    setAborted(false)
   }
 
   async function persistCompletedSession(sessionReviews: SessionReview[]) {
-    if (persisted) return
+    if (persisted || persistingRef.current) return
+    persistingRef.current = true
     setSaving(true)
     setSaveError(null)
     try {
@@ -206,6 +182,7 @@ export function TrainPage() {
       console.error('Training results save failed', error)
       setSaveError(t('train.saveFailed'))
     } finally {
+      persistingRef.current = false
       setSaving(false)
     }
   }
@@ -245,23 +222,14 @@ export function TrainPage() {
     setFeedback(null)
   }
 
-  function optionLabel(option: TrainOption): string {
-    if (option.kind === 'single') return t('train.single')
-    if (option.kind === 'short') return t('train.short')
-    if (option.kind === 'optimal') return t('train.optimal')
-    return t('train.full', { count: option.length })
-  }
-
-  function isPrimaryOption(option: TrainOption, all: TrainOption[]): boolean {
-    if (all.length === 1) return true
-    if (option.kind === 'optimal') return true
-    return all.length === 2 && option.kind === 'full'
-  }
-
   const card = cards[index]
   const sessionComplete = cards.length > 0 && reviews.length >= cards.length
   const showFinish = started && !done && !sessionComplete
   const answeredCorrectly = !!feedback && feedback.similarity >= 0.8
+  const counter = t('train.counter', {
+    correct: correctCount,
+    wrong: Math.max(0, reviews.length - correctCount),
+  })
 
   useEffect(() => {
     advancingRef.current = false
@@ -304,29 +272,25 @@ export function TrainPage() {
           <h2>{t('train.needWords')}</h2>
         </div>
       ) : !started ? (
-        options.length > 1 ? (
-          <div className="stack">
-            <p className="field-label">{t('train.pickLength')}</p>
-            {options.map((option) => (
-              <button
-                key={option.kind}
-                type="button"
-                className={`btn btn-block ${isPrimaryOption(option, options) ? 'btn-primary' : 'btn-secondary'}`}
-                onClick={() => start(option.length)}
-              >
-                {optionLabel(option)}
-              </button>
-            ))}
-          </div>
-        ) : (
-          <p className="meta">{t('common.loading')}</p>
-        )
+        <div className="stack">
+          {options.map((option) => (
+            <button
+              key={option.kind}
+              type="button"
+              className={`btn btn-block train-option ${option === primaryOption ? 'btn-primary' : 'btn-secondary'}`}
+              disabled={option.items.length === 0}
+              onClick={() => start(option)}
+            >
+              {option.kind === 'studied' ? t('train.studiedOnly') : t('train.wholeDictionary')}
+            </button>
+          ))}
+        </div>
       ) : done ? (
         <div className="empty">
           <h2>{t('train.done')}</h2>
-          <p>{t('train.score', { correct: correctCount, total: cards.length })}</p>
-          {!aborted && saveError ? <p className="meta">{saveError}</p> : null}
-          {!aborted && saveError ? (
+          <p>{counter}</p>
+          {saveError ? <p className="meta">{saveError}</p> : null}
+          {saveError ? (
             <button
               type="button"
               className="btn btn-secondary"
@@ -342,14 +306,14 @@ export function TrainPage() {
             className="btn btn-primary"
             style={{ marginTop: 16 }}
             disabled={saving}
-            onClick={restartOrChoose}
+            onClick={resetSession}
           >
             {t('train.again')}
           </button>
         </div>
       ) : card ? (
         <div className="stack">
-          <p className="meta train-progress">{t('train.progress', { current: index + 1, total: cards.length })}</p>
+          <p className="meta train-progress">{counter}</p>
           <article className="card">
             <p className="meta train-prompt-label">
               <span className="train-flag" aria-hidden="true">
