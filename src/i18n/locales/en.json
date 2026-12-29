@@ -97,7 +97,8 @@
     "emptySet": "This training has no words yet",
     "knowledge": "Knowledge score",
     "start": "Start training",
-    "exclude": "Exclude from training"
+    "exclude": "Exclude from training",
+    "average": "average"
   },
   "study": {
     "title": "Study",

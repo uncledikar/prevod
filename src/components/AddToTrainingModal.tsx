@@ -31,9 +31,11 @@ export function AddToTrainingModal({
   const [creating, setCreating] = useState(false)
   const [name, setName] = useState('')
   const [wasOpen, setWasOpen] = useState(false)
+  const [hasTrainings, setHasTrainings] = useState(false)
 
   if (open && !wasOpen) {
     setWasOpen(true)
+    setHasTrainings(trainings.length > 0)
     const free = trainings.find((training) => !memberOf.includes(training.id))
     setTrainingId((free ?? trainings[0])?.id ?? '')
     setCreating(false)
@@ -69,7 +71,7 @@ export function AddToTrainingModal({
             ×
           </button>
         </div>
-        {trainings.length ? (
+        {hasTrainings ? (
           <div className="field sheet-field">
             <label htmlFor="training-pick">{t('dict.pickTraining')}</label>
             <select
@@ -103,19 +105,33 @@ export function AddToTrainingModal({
             <label htmlFor="training-name">{t('dict.trainingName')}</label>
             <input id="training-name" value={name} autoFocus maxLength={80} onChange={(e) => setName(e.target.value)} />
           </div>
-        ) : (
-          <button type="button" className="btn btn-secondary btn-block" onClick={() => setCreating(true)}>
-            {t('dict.createTraining')}
-          </button>
-        )}
+        ) : null}
         {error ? (
           <p className="auth-error-inline" role="alert" style={{ margin: 0 }}>
             {error}
           </p>
         ) : null}
-        <button type="submit" className="btn btn-primary btn-block" disabled={!canSubmit}>
-          {t('dict.addWord')}
-        </button>
+        {creating ? (
+          <button type="submit" className="btn btn-primary btn-block" disabled={!canSubmit}>
+            {t('dict.createTraining')}
+          </button>
+        ) : (
+          <>
+            {hasTrainings ? (
+              <button type="submit" className="btn btn-primary btn-block" disabled={!canSubmit}>
+                {t('dict.addWord')}
+              </button>
+            ) : null}
+            <button
+              type="button"
+              className={`btn ${hasTrainings ? 'btn-secondary' : 'btn-primary'} btn-block`}
+              disabled={busy}
+              onClick={() => setCreating(true)}
+            >
+              {t('dict.createTraining')}
+            </button>
+          </>
+        )}
       </form>
     </div>,
     document.body,

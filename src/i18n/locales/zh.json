@@ -97,7 +97,8 @@
     "emptySet": "这个练习还没有单词",
     "knowledge": "掌握程度",
     "start": "开始练习",
-    "exclude": "移出练习"
+    "exclude": "移出练习",
+    "average": "平均"
   },
   "study": {
     "title": "学习",

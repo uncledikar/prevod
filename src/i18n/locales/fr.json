@@ -97,7 +97,8 @@
     "emptySet": "Cet entraînement ne contient encore aucun mot",
     "knowledge": "Niveau d’apprentissage",
     "start": "Commencer l’entraînement",
-    "exclude": "Exclure de l’entraînement"
+    "exclude": "Exclure de l’entraînement",
+    "average": "moyenne"
   },
   "study": {
     "title": "Étude",

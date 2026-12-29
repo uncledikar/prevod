@@ -824,11 +824,42 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 0 4px;
+  margin: 4px 0 16px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
 }
 
-.train-detail-head .section-title {
+.train-detail-title {
+  margin: 0;
+  min-width: 0;
+  font-size: 1.4rem;
+  font-weight: 750;
+  line-height: 1.2;
+  color: var(--accent);
   overflow-wrap: anywhere;
+}
+
+.train-detail-score {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 64px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.train-detail-score .knowledge-score {
+  font-size: 1.25rem;
+}
+
+.train-detail-caption {
+  font-size: 0.72rem;
+  color: var(--muted);
 }
 
 .train-start {

@@ -31,6 +31,7 @@ export function WordManager({ item, onClose }: Props) {
     setError(null)
     try {
       await task()
+      onClose()
       setAdding(false)
     } catch (err) {
       console.error('Training update failed', err)

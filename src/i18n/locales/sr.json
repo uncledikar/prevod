@@ -97,7 +97,8 @@
     "emptySet": "U ovoj vežbi još nema reči",
     "knowledge": "Nivo znanja",
     "start": "Počni vežbu",
-    "exclude": "Isključi iz vežbe"
+    "exclude": "Isključi iz vežbe",
+    "average": "prosek"
   },
   "study": {
     "title": "Učenje",

@@ -352,8 +352,11 @@ export function TrainPage() {
             ‹ {t('train.back')}
           </button>
           <div className="train-detail-head">
-            <h2 className="section-title">{selectedTraining.name}</h2>
-            <Score value={selectedTraining.items.length ? averageKnowledge(selectedTraining.items) : null} />
+            <h2 className="train-detail-title">{selectedTraining.name}</h2>
+            <div className="train-detail-score">
+              <Score value={selectedTraining.items.length ? averageKnowledge(selectedTraining.items) : null} />
+              <span className="train-detail-caption">{t('train.average')}</span>
+            </div>
           </div>
           {trainingError ? <p className="auth-error-inline">{trainingError}</p> : null}
           {selectedTraining.items.length ? (
