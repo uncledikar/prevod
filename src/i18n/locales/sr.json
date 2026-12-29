@@ -61,11 +61,17 @@
     "startTrain": "Počni vežbu",
     "translation": "Prevod",
     "delete": "Obriši iz rečnika",
-    "deleteConfirm": "Obrisati ovu reč iz rečnika?",
-    "exclude": "Isključi iz vežbe",
-    "include": "Vrati u vežbu",
-    "excluded": "Isključeno iz vežbe",
-    "noDicts": "Za ovaj maternji jezik još nema rečnika."
+    "deleteConfirm": "Obrisati ovu reč i sve njene prevode iz rečnika, učenja i svih vežbi?",
+    "noDicts": "Za ovaj maternji jezik još nema rečnika.",
+    "inTrainings": "Vežbe: {{names}}",
+    "noTraining": "Ova reč još nije ni u jednoj vežbi",
+    "addToTraining": "Dodaj u vežbu",
+    "pickTraining": "Vežba",
+    "noTrainings": "Još nemate vežbi za ovaj jezik",
+    "trainingName": "Naziv vežbe",
+    "createTraining": "Napravi novu vežbu",
+    "addWord": "Dodaj reč",
+    "trainingFailed": "Vežba nije sačuvana. Pokušajte ponovo."
   },
   "train": {
     "title": "Vežba",
@@ -79,22 +85,29 @@
     "expected": "Očekivano",
     "done": "Vežba je završena",
     "again": "Ponovo",
-    "needWords": "Prvo dodajte reči u rečnik i ostavite ih u učenju.",
+    "needWords": "Prvo dodajte reči u rečnik.",
     "saveFailed": "Rezultati vežbe nisu sačuvani.",
     "retrySave": "Ponovi čuvanje",
-    "studiedOnly": "Samo naučene reči",
-    "wholeDictionary": "Ceo rečnik",
-    "counter": "Tačno {{correct}}, grešaka {{wrong}}"
+    "counter": "Tačno {{correct}}, grešaka {{wrong}}",
+    "allWords": "Sve reči",
+    "add": "Dodaj vežbu",
+    "addWords": "Dodaj reči",
+    "addWordsHint": "Reči se dodaju iz Rečnika.",
+    "back": "Sve vežbe",
+    "emptySet": "U ovoj vežbi još nema reči",
+    "knowledge": "Nivo znanja",
+    "start": "Počni vežbu",
+    "exclude": "Isključi iz vežbe"
   },
   "study": {
     "title": "Učenje",
     "next": "Dalje",
-    "stop": "Stop",
     "startTrain": "Početi vežbu?",
     "again": "Uči još",
     "learned_one": "Naučili ste {{count}} reč.",
     "learned_few": "Naučili ste {{count}} reči.",
-    "learned_other": "Naučili ste {{count}} reči."
+    "learned_other": "Naučili ste {{count}} reči.",
+    "finish": "Završi učenje"
   },
   "langs": {
     "ru": "ruski",

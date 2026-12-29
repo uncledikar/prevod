@@ -1,23 +1,17 @@
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
+import type { Training } from '../types/models'
 
 type Props = {
   open: boolean
   word: string
-  inStudy: boolean
-  onExcludeToggle: () => void
+  trainings: Training[]
+  onAdd: () => void
   onDelete: () => void
   onClose: () => void
 }
 
-export function WordActionsModal({
-  open,
-  word,
-  inStudy,
-  onExcludeToggle,
-  onDelete,
-  onClose,
-}: Props) {
+export function WordActionsModal({ open, word, trainings, onAdd, onDelete, onClose }: Props) {
   const { t } = useTranslation()
   if (!open) return null
 
@@ -30,9 +24,18 @@ export function WordActionsModal({
             ×
           </button>
         </div>
+        {trainings.length ? (
+          <p className="meta" style={{ margin: 0 }}>
+            {t('dict.inTrainings', { names: trainings.map((training) => training.name).join(', ') })}
+          </p>
+        ) : (
+          <p className="meta" style={{ margin: 0 }}>
+            {t('dict.noTraining')}
+          </p>
+        )}
         <div className="stack">
-          <button type="button" className="btn btn-secondary btn-block" onClick={onExcludeToggle}>
-            {inStudy ? t('dict.exclude') : t('dict.include')}
+          <button type="button" className="btn btn-primary btn-block" onClick={onAdd}>
+            {t('dict.addToTraining')}
           </button>
           <button type="button" className="btn btn-danger btn-block" onClick={onDelete}>
             {t('dict.delete')}

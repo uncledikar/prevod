@@ -61,11 +61,17 @@
     "startTrain": "Start training",
     "translation": "Translation",
     "delete": "Delete from dictionary",
-    "deleteConfirm": "Delete this word from the dictionary?",
-    "exclude": "Exclude from training",
-    "include": "Return to training",
-    "excluded": "Excluded from training",
-    "noDicts": "No dictionaries for this native language yet."
+    "deleteConfirm": "Delete this word and all its translations from the dictionary, study, and every training?",
+    "noDicts": "No dictionaries for this native language yet.",
+    "inTrainings": "Trainings: {{names}}",
+    "noTraining": "This word is not in any training yet",
+    "addToTraining": "Add to training",
+    "pickTraining": "Training",
+    "noTrainings": "You have no trainings for this language yet",
+    "trainingName": "Training name",
+    "createTraining": "Create a new training",
+    "addWord": "Add word",
+    "trainingFailed": "Could not save the training. Please try again."
   },
   "train": {
     "title": "Training",
@@ -79,21 +85,28 @@
     "expected": "Expected",
     "done": "Session complete",
     "again": "Train again",
-    "needWords": "Add words to the dictionary and keep them in study first.",
+    "needWords": "Add words to the dictionary first.",
     "saveFailed": "Could not save the training results.",
     "retrySave": "Retry save",
-    "studiedOnly": "Only studied words",
-    "wholeDictionary": "Whole dictionary",
-    "counter": "Correct {{correct}}, mistakes {{wrong}}"
+    "counter": "Correct {{correct}}, mistakes {{wrong}}",
+    "allWords": "All words",
+    "add": "Add training",
+    "addWords": "Add words",
+    "addWordsHint": "Words are added from the Dictionary.",
+    "back": "All trainings",
+    "emptySet": "This training has no words yet",
+    "knowledge": "Knowledge score",
+    "start": "Start training",
+    "exclude": "Exclude from training"
   },
   "study": {
     "title": "Study",
     "next": "Next",
-    "stop": "Stop",
     "startTrain": "Start training?",
     "again": "Study more",
     "learned_one": "You studied {{count}} word.",
-    "learned_other": "You studied {{count}} words."
+    "learned_other": "You studied {{count}} words.",
+    "finish": "Finish studying"
   },
   "langs": {
     "ru": "Russian",

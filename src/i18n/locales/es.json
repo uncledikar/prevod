@@ -61,11 +61,17 @@
     "startTrain": "Empezar entrenamiento",
     "translation": "Traducción",
     "delete": "Eliminar del diccionario",
-    "deleteConfirm": "¿Eliminar esta palabra del diccionario?",
-    "exclude": "Excluir del entrenamiento",
-    "include": "Volver al entrenamiento",
-    "excluded": "Excluida del entrenamiento",
-    "noDicts": "Aún no hay diccionarios para esta lengua materna."
+    "deleteConfirm": "¿Eliminar esta palabra y todas sus traducciones del diccionario, del estudio y de todos los entrenamientos?",
+    "noDicts": "Aún no hay diccionarios para esta lengua materna.",
+    "inTrainings": "Entrenamientos: {{names}}",
+    "noTraining": "Esta palabra aún no está en ningún entrenamiento",
+    "addToTraining": "Añadir al entrenamiento",
+    "pickTraining": "Entrenamiento",
+    "noTrainings": "Aún no tienes entrenamientos para este idioma",
+    "trainingName": "Nombre del entrenamiento",
+    "createTraining": "Crear un nuevo entrenamiento",
+    "addWord": "Añadir palabra",
+    "trainingFailed": "No se pudo guardar el entrenamiento. Inténtalo de nuevo."
   },
   "train": {
     "title": "Entrenamiento",
@@ -79,22 +85,29 @@
     "expected": "Se esperaba",
     "done": "Sesión terminada",
     "again": "Otra vez",
-    "needWords": "Primero añade palabras al diccionario y déjalas en estudio.",
+    "needWords": "Primero añade palabras al diccionario.",
     "saveFailed": "No se pudieron guardar los resultados del entrenamiento.",
     "retrySave": "Reintentar guardado",
-    "studiedOnly": "Solo palabras estudiadas",
-    "wholeDictionary": "Todo el diccionario",
-    "counter": "Correctas {{correct}}, errores {{wrong}}"
+    "counter": "Correctas {{correct}}, errores {{wrong}}",
+    "allWords": "Todas las palabras",
+    "add": "Añadir entrenamiento",
+    "addWords": "Añadir palabras",
+    "addWordsHint": "Las palabras se añaden desde el Diccionario.",
+    "back": "Todos los entrenamientos",
+    "emptySet": "Este entrenamiento aún no tiene palabras",
+    "knowledge": "Nivel de aprendizaje",
+    "start": "Empezar entrenamiento",
+    "exclude": "Excluir del entrenamiento"
   },
   "study": {
     "title": "Estudio",
     "next": "Siguiente",
-    "stop": "Parar",
     "startTrain": "¿Empezar el entrenamiento?",
     "again": "Estudiar más",
     "learned_one": "Has estudiado {{count}} palabra.",
     "learned_many": "Has estudiado {{count}} palabras.",
-    "learned_other": "Has estudiado {{count}} palabras."
+    "learned_other": "Has estudiado {{count}} palabras.",
+    "finish": "Terminar el estudio"
   },
   "langs": {
     "ru": "ruso",

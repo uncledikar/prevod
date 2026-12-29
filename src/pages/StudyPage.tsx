@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { loadDictionaries, studyItemsFor } from '../api/dictionaries'
+import { dictionariesForNative, loadDictionaries, studyItemsFor } from '../api/dictionaries'
 import { PageShell } from '../components/AppHeader'
+import { LangSelect } from '../components/LangSelect'
+import { WordManager } from '../components/WordManager'
 import { useLiveData } from '../hooks/useLiveData'
 import { useAuthStore } from '../store/authStore'
 import { useSettingsStore } from '../store/settingsStore'
-import type { StudyItem } from '../types/models'
-import { isLang, lastStudyLang, LANG_FLAGS, LANG_LABELS, rememberStudyLang } from '../utils/languages'
+import { LANGS, type StudyItem } from '../types/models'
+import { isLang, lastStudyLang, rememberStudyLang } from '../utils/languages'
 import { orderStudyItems } from '../utils/training'
 import { patchUiSession, readStudyUi, readTrainUi, studiedIds, type StudyUiState } from '../utils/uiSession'
 
@@ -15,21 +17,28 @@ export function StudyPage() {
   const { t } = useTranslation()
   const nativeLang = useSettingsStore((s) => s.language)
   const userId = useAuthStore((s) => s.user?.id)
-  const [params] = useSearchParams()
+  const [params, setParams] = useSearchParams()
   const langParam = params.get('lang')
-  const sourceLang = isLang(langParam) && langParam !== nativeLang ? langParam : lastStudyLang(nativeLang)
-  const [session, setSession] = useState<StudyUiState | null>(() => readStudyUi(userId, nativeLang, sourceLang))
+  const requestedLang = isLang(langParam) && langParam !== nativeLang ? langParam : lastStudyLang(nativeLang)
+  const [session, setSession] = useState<StudyUiState | null>(() => readStudyUi(userId, nativeLang, requestedLang))
+  const [openId, setOpenId] = useState<string | null>(null)
+
+  const cache = useLiveData(() => loadDictionaries(), [nativeLang])
+  const availableLangs = useMemo(() => {
+    void cache
+    const langs = new Set(dictionariesForNative(nativeLang).map((dict) => dict.sourceLang))
+    return LANGS.filter((lang) => langs.has(lang) && lang !== nativeLang)
+  }, [cache, nativeLang])
+  const sourceLang = availableLangs.includes(requestedLang) ? requestedLang : (availableLangs[0] ?? requestedLang)
 
   useEffect(() => {
     rememberStudyLang(sourceLang)
-  }, [sourceLang])
+    if (langParam !== sourceLang) setParams({ lang: sourceLang }, { replace: true })
+  }, [sourceLang, langParam, setParams])
 
-  const cache = useLiveData(() => loadDictionaries(), [nativeLang, sourceLang])
   const pool = useMemo(() => {
     void cache
-    return studyItemsFor(nativeLang, sourceLang).filter(
-      (item) => item.entry.inStudy && item.translations.length,
-    )
+    return studyItemsFor(nativeLang, sourceLang).filter((item) => item.translations.length)
   }, [cache, nativeLang, sourceLang])
   const byId = useMemo(() => new Map(pool.map((item) => [item.entry.id, item])), [pool])
 
@@ -50,11 +59,11 @@ export function StudyPage() {
     if (!current) {
       setSession(freshSession())
     } else if (current.order.some((id) => !byId.has(id))) {
-      const seen = studiedIds(current).filter((id) => byId.has(id))
-      const rest = current.order.slice(current.index + 1).filter((id) => byId.has(id))
-      const order = [...seen, ...rest]
+      const order = current.order.filter((id) => byId.has(id))
+      const index = current.order.slice(0, current.index).filter((id) => byId.has(id)).length
       if (order.length === 0) setSession(freshSession())
-      else setSession({ ...current, order, index: Math.max(0, seen.length - 1) })
+      else if (index >= order.length) setSession({ ...current, order, index: order.length - 1, stopped: true })
+      else setSession({ ...current, order, index })
     }
   }
 
@@ -91,6 +100,23 @@ export function StudyPage() {
 
   return (
     <PageShell title={t('study.title')} className="train-page study-page">
+      {availableLangs.length > 0 ? (
+        <div className="field">
+          <label className="sr-only" htmlFor="study-page-lang">
+            {t('dict.sourceLang')}
+          </label>
+          <LangSelect
+            id="study-page-lang"
+            value={sourceLang}
+            only={availableLangs}
+            onChange={(lang) => {
+              rememberStudyLang(lang)
+              setOpenId(null)
+              setParams({ lang }, { replace: true })
+            }}
+          />
+        </div>
+      ) : null}
       {cache === undefined ? (
         <p className="meta">{t('common.loading')}</p>
       ) : pool.length === 0 ? (
@@ -111,14 +137,12 @@ export function StudyPage() {
         </div>
       ) : item ? (
         <div className="study-body">
-          <article className="card study-card" aria-live="polite">
-            <p className="meta train-prompt-label">
-              <span className="train-flag" aria-hidden="true">
-                {LANG_FLAGS[sourceLang]}
-              </span>
-              {LANG_LABELS[sourceLang]}
-            </p>
-            <h2 className="card-title train-prompt">{item.entry.sourceText}</h2>
+          <article className="card study-card" aria-live="polite" onClick={() => setOpenId(item.entry.id)}>
+            <h2 className="card-title train-prompt">
+              <button type="button" className="study-word">
+                {item.entry.sourceText}
+              </button>
+            </h2>
             <ul className="study-translations">
               {item.translations.map((tr) => (
                 <li key={tr.id}>
@@ -137,12 +161,13 @@ export function StudyPage() {
             <button type="button" className="btn btn-primary btn-block" onClick={next}>
               {t('study.next')}
             </button>
-            <button type="button" className="btn btn-secondary btn-block" onClick={stop}>
-              {t('study.stop')}
+            <button type="button" className="btn btn-secondary btn-block study-finish" onClick={stop}>
+              {t('study.finish')}
             </button>
           </div>
         </div>
       ) : null}
+      <WordManager item={openId ? (byId.get(openId) ?? null) : null} onClose={() => setOpenId(null)} />
     </PageShell>
   )
 }

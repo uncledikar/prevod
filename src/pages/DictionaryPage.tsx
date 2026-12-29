@@ -1,16 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import {
-  deleteEntry,
-  dictionariesForNative,
-  loadDictionaries,
-  setEntryInStudy,
-  studyItemsFor,
-} from '../api/dictionaries'
+import { dictionariesForNative, loadDictionaries, studyItemsFor } from '../api/dictionaries'
 import { LangSelect } from '../components/LangSelect'
 import { PageShell } from '../components/AppHeader'
-import { ConfirmDialog } from '../components/ConfirmDialog'
-import { WordActionsModal } from '../components/WordActionsModal'
+import { WordManager } from '../components/WordManager'
 import { useLiveData } from '../hooks/useLiveData'
 import { useAuthStore } from '../store/authStore'
 import { useSettingsStore } from '../store/settingsStore'
@@ -27,7 +20,6 @@ export function DictionaryPage() {
   const [pickedLang, setPickedLang] = useState<Lang>(() => lastStudyLang(nativeLang))
   const [query, setQuery] = useState(() => restored?.query ?? '')
   const [openId, setOpenId] = useState<string | null>(() => restored?.openId ?? null)
-  const [deleteId, setDeleteId] = useState<string | null>(null)
 
   useEffect(() => {
     if (!userId) return
@@ -58,7 +50,6 @@ export function DictionaryPage() {
     return filtered.sort((a, b) => compareSourceText(a.entry.sourceText, b.entry.sourceText, sourceLang))
   }, [cache, nativeLang, sourceLang, query])
 
-  const studyCount = items.filter((item) => item.entry.inStudy).length
   const selected = items.find((item) => item.entry.id === openId) ?? null
 
   return (
@@ -121,7 +112,7 @@ export function DictionaryPage() {
               <button
                 key={item.entry.id}
                 type="button"
-                className={`dict-item ${item.entry.inStudy ? '' : 'is-excluded'}`}
+                className="dict-item"
                 onClick={() => setOpenId(item.entry.id)}
               >
                 <span className="dict-word">{item.entry.sourceText}</span>
@@ -132,38 +123,7 @@ export function DictionaryPage() {
         </div>
       )}
 
-      {studyCount === 0 && items.length > 0 ? <p className="meta">{t('train.needWords')}</p> : null}
-
-      <WordActionsModal
-        open={!!selected}
-        word={selected?.entry.sourceText ?? ''}
-        inStudy={selected?.entry.inStudy ?? true}
-        onClose={() => setOpenId(null)}
-        onExcludeToggle={() => {
-          if (!selected) return
-          void setEntryInStudy(selected.entry.id, !selected.entry.inStudy)
-        }}
-        onDelete={() => {
-          if (!selected) return
-          setDeleteId(selected.entry.id)
-          setOpenId(null)
-        }}
-      />
-
-      <ConfirmDialog
-        open={!!deleteId}
-        title={t('dict.delete')}
-        body={t('dict.deleteConfirm')}
-        confirmLabel={t('common.delete')}
-        danger
-        onCancel={() => setDeleteId(null)}
-        onConfirm={() => {
-          if (!deleteId) return
-          void deleteEntry(deleteId)
-          setDeleteId(null)
-          setOpenId(null)
-        }}
-      />
+      <WordManager item={selected} onClose={() => setOpenId(null)} />
     </PageShell>
   )
 }

@@ -111,20 +111,20 @@ export function AppHeader({ title, pageActions }: Omit<Props, 'children' | 'clas
             <BookIcon />
           </NavLink>
           <NavLink
-            to={`/train?lang=${trainLang}`}
-            className={({ isActive }) => `icon-btn ${isActive ? 'icon-btn-accent' : ''}`}
-            title={t('nav.train')}
-            aria-label={t('nav.train')}
-          >
-            <BrainIcon />
-          </NavLink>
-          <NavLink
             to={`/study?lang=${trainLang}`}
             className={({ isActive }) => `icon-btn ${isActive ? 'icon-btn-accent' : ''}`}
             title={t('nav.study')}
             aria-label={t('nav.study')}
           >
             <BulbIcon />
+          </NavLink>
+          <NavLink
+            to={`/train?lang=${trainLang}`}
+            className={({ isActive }) => `icon-btn ${isActive ? 'icon-btn-accent' : ''}`}
+            title={t('nav.train')}
+            aria-label={t('nav.train')}
+          >
+            <BrainIcon />
           </NavLink>
           <NavLink
             to="/settings"

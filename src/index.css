@@ -761,9 +761,97 @@ button {
   }
 }
 
-.train-option:disabled {
+.sheet-field {
+  margin-bottom: 0;
+}
+
+.sheet-panel .btn:disabled,
+.train-start:disabled {
   opacity: 0.5;
   cursor: default;
+}
+
+.train-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.train-row .dict-word {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.knowledge-score {
+  flex-shrink: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.knowledge-score.is-good {
+  color: var(--ok);
+}
+
+.knowledge-score.is-mid {
+  color: var(--text);
+}
+
+.knowledge-score.is-bad {
+  color: var(--danger);
+}
+
+.knowledge-score.is-empty {
+  color: var(--muted);
+}
+
+.train-detail {
+  padding-bottom: calc(var(--tap) + 24px);
+}
+
+.train-back {
+  padding: 8px 0;
+  background: none;
+  border: 0;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.train-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 4px;
+}
+
+.train-detail-head .section-title {
+  overflow-wrap: anywhere;
+}
+
+.train-start {
+  position: fixed;
+  right: max(16px, calc((100vw - 720px) / 2 + 16px));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 20;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 22%);
+}
+
+.study-word {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.study-finish {
+  margin-top: 12px;
 }
 
 .study-page {
@@ -780,6 +868,7 @@ button {
 
 .study-card {
   padding-bottom: 20px;
+  cursor: pointer;
 }
 
 .study-translations {

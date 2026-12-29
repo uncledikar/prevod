@@ -40,6 +40,19 @@ export type DictionaryTranslation = {
   createdAt: number
 }
 
+export type Training = {
+  id: string
+  dictionaryId: string
+  name: string
+  createdAt: number
+  updatedAt: number
+}
+
+export type TrainingEntry = {
+  trainingId: string
+  entryId: string
+}
+
 export type StudyItem = {
   entry: DictionaryEntry
   dictionary: Dictionary

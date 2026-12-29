@@ -4,6 +4,8 @@ import type {
   DictionaryTranslation,
   Lang,
   StudyItem,
+  Training,
+  TrainingEntry,
   TranslationVariant,
 } from '../types/models'
 import { requireUserId, toEpochMs, toIso } from './auth'
@@ -16,6 +18,7 @@ import {
 import { supabase } from '../lib/supabase'
 import { bumpData } from '../store/dataStore'
 import { createId } from '../utils/id'
+import { forgetUiSessionEntry } from '../utils/uiSession'
 import { capitalizeFirstWord, isLang, normalizeSourceText } from '../utils/languages'
 import { applyKnowledgeScore } from '../utils/scoring'
 
@@ -40,6 +43,19 @@ type EntryRow = {
   learned: boolean
   created_at: string
   updated_at: string
+}
+
+type TrainingRow = {
+  id: string
+  dictionary_id: string
+  name: string
+  created_at: string
+  updated_at: string
+}
+
+type TrainingEntryRow = {
+  training_id: string
+  entry_id: string
 }
 
 type TranslationRow = {
@@ -100,6 +116,69 @@ function mapExamples(value: unknown): string[] {
   return value.filter((item): item is string => typeof item === 'string')
 }
 
+function mapTraining(row: TrainingRow): Training {
+  return {
+    id: row.id,
+    dictionaryId: row.dictionary_id,
+    name: row.name,
+    createdAt: toEpochMs(row.created_at) ?? Date.now(),
+    updatedAt: toEpochMs(row.updated_at) ?? Date.now(),
+  }
+}
+
+function mapTrainingEntry(row: TrainingEntryRow): TrainingEntry {
+  return { trainingId: row.training_id, entryId: row.entry_id }
+}
+
+type MembershipChange = { row: TrainingEntry; present: boolean; settledAt: number | null }
+const membershipChanges = new Map<string, MembershipChange>()
+let membershipClock = 0
+
+function membershipKey(row: TrainingEntry): string {
+  return `${row.trainingId}:${row.entryId}`
+}
+
+function mergeMemberships(remote: TrainingEntry[], startedAt: number): TrainingEntry[] {
+  const map = new Map(remote.map((row) => [membershipKey(row), row]))
+  for (const [key, change] of membershipChanges) {
+    if (change.settledAt !== null && change.settledAt <= startedAt) {
+      membershipChanges.delete(key)
+      continue
+    }
+    if (change.present) map.set(key, change.row)
+    else map.delete(key)
+  }
+  return [...map.values()].filter((row) => !deletedEntryIds.has(row.entryId))
+}
+
+async function changeMembership(row: TrainingEntry, present: boolean, write: () => Promise<void>): Promise<void> {
+  const key = membershipKey(row)
+  const change: MembershipChange = { row, present, settledAt: null }
+  membershipChanges.set(key, change)
+  const apply = (on: boolean) => {
+    patchDictionaryCache((cache) => {
+      const rest = cache.trainingEntries.filter((item) => membershipKey(item) !== key)
+      return { ...cache, trainingEntries: on ? [...rest, row] : rest }
+    })
+    bumpData()
+  }
+  apply(present)
+  try {
+    await enqueue(key, async () => {
+      await Promise.all([writeQueues.get(row.trainingId), writeQueues.get(row.entryId)])
+      await write()
+    })
+    membershipClock += 1
+    change.settledAt = membershipClock
+  } catch (error) {
+    if (membershipChanges.get(key) === change) {
+      membershipChanges.delete(key)
+      apply(!present)
+    }
+    throw error
+  }
+}
+
 function mapTranslation(row: TranslationRow): DictionaryTranslation {
   return {
     id: row.id,
@@ -127,7 +206,8 @@ function mergeByUpdated<T extends { id: string; updatedAt?: number }>(cached: T[
 
 export async function refreshDictionaries(): Promise<DictionaryCache> {
   const userId = await requireUserId()
-  const [dicts, entries, translations] = await Promise.all([
+  const startedAt = membershipClock
+  const [dicts, entries, translations, trainings, memberships] = await Promise.all([
     supabase.from('dictionaries').select('id, native_lang, source_lang, created_at').eq('user_id', userId),
     supabase
       .from('dictionary_entries')
@@ -139,10 +219,17 @@ export async function refreshDictionaries(): Promise<DictionaryCache> {
       .from('dictionary_translations')
       .select('id, entry_id, translation_text, explanation, examples, created_at')
       .eq('user_id', userId),
+    supabase
+      .from('trainings')
+      .select('id, dictionary_id, name, created_at, updated_at')
+      .eq('user_id', userId),
+    supabase.from('training_entries').select('training_id, entry_id').eq('user_id', userId),
   ])
   if (dicts.error) throw dicts.error
   if (entries.error) throw entries.error
   if (translations.error) throw translations.error
+  if (trainings.error) console.error('Trainings refresh failed', trainings.error)
+  if (memberships.error) console.error('Training entries refresh failed', memberships.error)
 
   const cached = readDictionaryCache()
   const next: DictionaryCache = {
@@ -156,6 +243,12 @@ export async function refreshDictionaries(): Promise<DictionaryCache> {
     translations: ((translations.data ?? []) as TranslationRow[])
       .map(mapTranslation)
       .filter((row) => !deletedEntryIds.has(row.entryId)),
+    trainings: trainings.error
+      ? cached.trainings
+      : mergeByUpdated(cached.trainings, ((trainings.data ?? []) as TrainingRow[]).map(mapTraining)),
+    trainingEntries: memberships.error
+      ? cached.trainingEntries
+      : mergeMemberships(((memberships.data ?? []) as TrainingEntryRow[]).map(mapTrainingEntry), startedAt),
   }
   writeDictionaryCache(next)
   return next
@@ -398,6 +491,84 @@ export async function saveWordToDictionary(input: {
   }
 }
 
+export function trainingsForDictionary(dictionaryId: string): Training[] {
+  return readDictionaryCache()
+    .trainings.filter((training) => training.dictionaryId === dictionaryId)
+    .sort((a, b) => a.name.localeCompare(b.name))
+}
+
+export function entryIdsForTraining(trainingId: string): string[] {
+  return readDictionaryCache()
+    .trainingEntries.filter((row) => row.trainingId === trainingId)
+    .map((row) => row.entryId)
+}
+
+export function trainingsForEntry(entryId: string): Training[] {
+  const cache = readDictionaryCache()
+  const ids = new Set(cache.trainingEntries.filter((row) => row.entryId === entryId).map((row) => row.trainingId))
+  return cache.trainings.filter((training) => ids.has(training.id))
+}
+
+export async function createTraining(dictionaryId: string, name: string): Promise<Training> {
+  const trimmed = name.trim()
+  if (!trimmed) throw new Error('Missing training name')
+  const now = Date.now()
+  const training: Training = {
+    id: createId(),
+    dictionaryId,
+    name: trimmed,
+    createdAt: now,
+    updatedAt: now,
+  }
+  const snapshot = readDictionaryCache()
+  patchDictionaryCache((cache) => ({ ...cache, trainings: [...cache.trainings, training] }))
+  bumpData()
+  try {
+    await enqueue(training.id, async () => {
+      const userId = await requireUserId()
+      const { error } = await supabase.from('trainings').insert({
+        id: training.id,
+        user_id: userId,
+        dictionary_id: dictionaryId,
+        name: trimmed,
+        updated_at: toIso(now),
+      })
+      if (error) throw error
+    })
+  } catch (error) {
+    writeDictionaryCache(snapshot)
+    bumpData()
+    throw error
+  }
+  return training
+}
+
+export async function addEntryToTraining(trainingId: string, entryId: string): Promise<void> {
+  const row = { trainingId, entryId }
+  const key = membershipKey(row)
+  if (readDictionaryCache().trainingEntries.some((item) => membershipKey(item) === key)) return
+  await changeMembership(row, true, async () => {
+    const userId = await requireUserId()
+    const { error } = await supabase.from('training_entries').insert({
+      training_id: trainingId,
+      entry_id: entryId,
+      user_id: userId,
+    })
+    if (error && error.code !== '23505') throw error
+  })
+}
+
+export async function removeEntryFromTraining(trainingId: string, entryId: string): Promise<void> {
+  await changeMembership({ trainingId, entryId }, false, async () => {
+    const { error } = await supabase
+      .from('training_entries')
+      .delete()
+      .eq('training_id', trainingId)
+      .eq('entry_id', entryId)
+    if (error) throw error
+  })
+}
+
 export async function deleteEntry(entryId: string): Promise<void> {
   const snapshot = readDictionaryCache()
   deletedEntryIds.add(entryId)
@@ -405,7 +576,9 @@ export async function deleteEntry(entryId: string): Promise<void> {
     ...cache,
     entries: cache.entries.filter((entry) => entry.id !== entryId),
     translations: cache.translations.filter((row) => row.entryId !== entryId),
+    trainingEntries: cache.trainingEntries.filter((row) => row.entryId !== entryId),
   }))
+  forgetUiSessionEntry(entryId)
   bumpData()
   try {
     await enqueue(entryId, async () => {

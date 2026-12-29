@@ -83,7 +83,12 @@ export function sanitizeAppPath(path: string): string {
     if (!APP_PATHS.has(url.pathname)) return '/'
     if (url.pathname === '/train' || url.pathname === '/study') {
       const lang = url.searchParams.get('lang')
-      return isLang(lang) ? `${url.pathname}?lang=${lang}` : url.pathname
+      if (!isLang(lang)) return url.pathname
+      const set = url.searchParams.get('set')
+      if (url.pathname === '/train' && set) {
+        return `/train?${new URLSearchParams({ lang, set }).toString()}`
+      }
+      return `${url.pathname}?lang=${lang}`
     }
     return url.pathname
   } catch {
@@ -327,6 +332,41 @@ export function readStudyUi(
   if (!study) return null
   if (study.nativeLang !== nativeLang || study.sourceLang !== sourceLang) return null
   return study
+}
+
+export function forgetUiSessionEntry(entryId: string): void {
+  try {
+    const raw = localStorage.getItem(KEY)
+    if (!raw) return
+    const session = parseSession(JSON.parse(raw))
+    if (!session) return
+    const { study, train, dictionary } = session
+    if (study) {
+      const order = study.order.filter((id) => id !== entryId)
+      const removedBefore = study.order.slice(0, study.index).includes(entryId) ? 1 : 0
+      session.study = order.length
+        ? { ...study, order, index: Math.min(study.index - removedBefore, order.length - 1) }
+        : null
+    }
+    if (train) {
+      const cards = train.cards.filter((card) => card.entryId !== entryId)
+      const removedBefore = train.cards.slice(0, train.index).some((card) => card.entryId === entryId) ? 1 : 0
+      const reviews = train.reviews.filter((review) => review.entryId !== entryId)
+      session.train = cards.length
+        ? {
+            ...train,
+            cards,
+            reviews,
+            index: Math.min(train.index - removedBefore, cards.length - 1),
+            correctCount: Math.min(train.correctCount, reviews.length),
+          }
+        : null
+    }
+    if (dictionary?.openId === entryId) session.dictionary = { ...dictionary, openId: null }
+    writeUiSession(session)
+  } catch {
+    /* ignore malformed session */
+  }
 }
 
 export function studiedIds(study: StudyUiState | null): string[] {
