@@ -71,7 +71,8 @@
     "trainingName": "Training name",
     "createTraining": "Create a new training",
     "addWord": "Add word",
-    "trainingFailed": "Could not save the training. Please try again."
+    "trainingFailed": "Could not save the training. Please try again.",
+    "inTraining": "In a training"
   },
   "train": {
     "title": "Training",

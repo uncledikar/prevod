@@ -503,6 +503,12 @@ export function entryIdsForTraining(trainingId: string): string[] {
     .map((row) => row.entryId)
 }
 
+export function trainedEntryIds(): Set<string> {
+  const cache = readDictionaryCache()
+  const trainingIds = new Set(cache.trainings.map((training) => training.id))
+  return new Set(cache.trainingEntries.filter((row) => trainingIds.has(row.trainingId)).map((row) => row.entryId))
+}
+
 export function trainingsForEntry(entryId: string): Training[] {
   const cache = readDictionaryCache()
   const ids = new Set(cache.trainingEntries.filter((row) => row.entryId === entryId).map((row) => row.trainingId))

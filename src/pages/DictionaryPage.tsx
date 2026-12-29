@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { dictionariesForNative, loadDictionaries, studyItemsFor } from '../api/dictionaries'
+import { dictionariesForNative, loadDictionaries, studyItemsFor, trainedEntryIds } from '../api/dictionaries'
 import { LangSelect } from '../components/LangSelect'
+import { Score } from '../components/Score'
 import { PageShell } from '../components/AppHeader'
 import { WordManager } from '../components/WordManager'
 import { useLiveData } from '../hooks/useLiveData'
@@ -49,6 +50,11 @@ export function DictionaryPage() {
       : list
     return filtered.sort((a, b) => compareSourceText(a.entry.sourceText, b.entry.sourceText, sourceLang))
   }, [cache, nativeLang, sourceLang, query])
+
+  const trained = useMemo(() => {
+    void cache
+    return trainedEntryIds()
+  }, [cache])
 
   const selected = items.find((item) => item.entry.id === openId) ?? null
 
@@ -112,11 +118,19 @@ export function DictionaryPage() {
               <button
                 key={item.entry.id}
                 type="button"
-                className="dict-item"
+                className="dict-item train-row"
                 onClick={() => setOpenId(item.entry.id)}
               >
-                <span className="dict-word">{item.entry.sourceText}</span>
-                {translation ? <span className="dict-translation"> — {translation}</span> : null}
+                <span className="dict-text">
+                  <span className="dict-word">{item.entry.sourceText}</span>
+                  {trained.has(item.entry.id) ? (
+                    <span className="dict-star" role="img" aria-label={t('dict.inTraining')}>
+                      ★
+                    </span>
+                  ) : null}
+                  {translation ? <span className="dict-translation"> — {translation}</span> : null}
+                </span>
+                <Score value={item.entry.knowledgeScore} />
               </button>
             )
           })}

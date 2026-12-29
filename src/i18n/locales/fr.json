@@ -71,7 +71,8 @@
     "trainingName": "Nom de l’entraînement",
     "createTraining": "Créer un nouvel entraînement",
     "addWord": "Ajouter le mot",
-    "trainingFailed": "Impossible d’enregistrer l’entraînement. Réessayez."
+    "trainingFailed": "Impossible d’enregistrer l’entraînement. Réessayez.",
+    "inTraining": "Dans un entraînement"
   },
   "train": {
     "title": "Entraînement",

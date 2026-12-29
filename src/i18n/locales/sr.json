@@ -71,7 +71,8 @@
     "trainingName": "Naziv vežbe",
     "createTraining": "Napravi novu vežbu",
     "addWord": "Dodaj reč",
-    "trainingFailed": "Vežba nije sačuvana. Pokušajte ponovo."
+    "trainingFailed": "Vežba nije sačuvana. Pokušajte ponovo.",
+    "inTraining": "U vežbi"
   },
   "train": {
     "title": "Vežba",

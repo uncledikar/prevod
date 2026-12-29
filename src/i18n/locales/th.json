@@ -71,7 +71,8 @@
     "trainingName": "ชื่อการฝึก",
     "createTraining": "สร้างการฝึกใหม่",
     "addWord": "เพิ่มคำ",
-    "trainingFailed": "บันทึกการฝึกไม่สำเร็จ โปรดลองอีกครั้ง"
+    "trainingFailed": "บันทึกการฝึกไม่สำเร็จ โปรดลองอีกครั้ง",
+    "inTraining": "อยู่ในการฝึก"
   },
   "train": {
     "title": "ฝึก",

@@ -14,6 +14,7 @@ import {
 } from '../api/dictionaries'
 import { PageShell } from '../components/AppHeader'
 import { LangSelect } from '../components/LangSelect'
+import { Score } from '../components/Score'
 import { useLiveData } from '../hooks/useLiveData'
 import { useTrainKeyboardLock } from '../hooks/useTrainKeyboardLock'
 import { useAuthStore } from '../store/authStore'
@@ -23,7 +24,7 @@ import { LANGS, type Lang, type StudyItem } from '../types/models'
 import { isLang, lastStudyLang, LANG_FLAGS, rememberStudyLang } from '../utils/languages'
 import { patchUiSession, readTrainUi } from '../utils/uiSession'
 import { scoreTranslation } from '../utils/scoring'
-import { averageKnowledge, knowledgeTone, pickTrainingItems, promptTranslation } from '../utils/training'
+import { averageKnowledge, pickTrainingItems, promptTranslation } from '../utils/training'
 
 type SessionCard = {
   entryId: string
@@ -38,12 +39,6 @@ type SessionReview = {
 
 const CORRECT_HOLD_MS = 1000
 const WRONG_HOLD_MS = 2000
-
-function Score({ value }: { value: number | null }) {
-  if (value === null) return <span className="knowledge-score is-empty">—</span>
-  const score = Math.round(value)
-  return <span className={`knowledge-score is-${knowledgeTone(score)}`}>{score}</span>
-}
 
 export function TrainPage() {
   const { t } = useTranslation()

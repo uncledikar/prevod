@@ -651,8 +651,14 @@ button {
   color: var(--muted);
 }
 
-.dict-item.is-excluded {
-  opacity: 0.62;
+.dict-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dict-star {
+  margin-left: 6px;
+  color: #d9a400;
 }
 
 .chip {

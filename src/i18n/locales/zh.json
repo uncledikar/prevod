@@ -71,7 +71,8 @@
     "trainingName": "练习名称",
     "createTraining": "创建新练习",
     "addWord": "添加单词",
-    "trainingFailed": "无法保存练习，请重试。"
+    "trainingFailed": "无法保存练习，请重试。",
+    "inTraining": "已加入练习"
   },
   "train": {
     "title": "练习",
