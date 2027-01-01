@@ -42,7 +42,7 @@
     "manualTitle": "ใส่คำแปล",
     "manualHint": "โหมด MVP: พิมพ์คำแปลเอง ภายหลังขั้นตอนนี้จะเรียก AI",
     "variant": "คำแปล",
-    "explanation": "คำอธิบาย (ไม่บังคับ)",
+    "explanation": "คำอ่าน (ไม่บังคับ)",
     "example": "ตัวอย่าง (ไม่บังคับ)",
     "addVariant": "เพิ่มคำแปลอีกข้อ",
     "applyManual": "แสดงคำแปล",
@@ -72,7 +72,21 @@
     "createTraining": "สร้างการฝึกใหม่",
     "addWord": "เพิ่มคำ",
     "trainingFailed": "บันทึกการฝึกไม่สำเร็จ โปรดลองอีกครั้ง",
-    "inTraining": "อยู่ในการฝึก"
+    "inTraining": "อยู่ในการฝึก",
+    "transcription": "คำอ่าน",
+    "edit": "แก้ไข",
+    "word": "คำ",
+    "examples": "ตัวอย่าง",
+    "addTranslation": "เพิ่มคำแปลอีก",
+    "removeTranslation": "ลบคำแปล",
+    "duplicate": "มีคำนี้อยู่ในพจนานุกรมแล้ว",
+    "editFailed": "บันทึกการแก้ไขไม่สำเร็จ โปรดลองอีกครั้ง",
+    "sort": "เรียงลำดับ",
+    "sort_alpha": "ตามตัวอักษร",
+    "sort_scoreAsc": "ตามการเรียนรู้: คำที่อ่อนก่อน",
+    "sort_scoreDesc": "ตามการเรียนรู้: คำที่แข็งก่อน",
+    "sort_trainedFirst": "คำที่อยู่ในการฝึกก่อน",
+    "sort_trainedLast": "คำที่ไม่อยู่ในการฝึกก่อน"
   },
   "train": {
     "title": "ฝึก",
@@ -99,7 +113,12 @@
     "knowledge": "ระดับการเรียนรู้",
     "start": "เริ่มฝึก",
     "exclude": "ตัดออกจากการฝึก",
-    "average": "เฉลี่ย"
+    "average": "เฉลี่ย",
+    "hardWords": "คำยาก",
+    "mistakes": "ข้อผิดพลาด",
+    "retryAsk": "ฝึกเฉพาะคำเหล่านี้หรือไม่?",
+    "retryYes": "ใช่ ฝึก",
+    "retryDone": "การฝึกซ้ำเสร็จแล้ว"
   },
   "study": {
     "title": "เรียน",

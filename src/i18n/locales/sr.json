@@ -42,7 +42,7 @@
     "manualTitle": "Unesite prevod",
     "manualHint": "MVP režim: prevod unosite ručno. Kasnije će ovaj korak pozivati AI.",
     "variant": "Prevod",
-    "explanation": "Objašnjenje (opciono)",
+    "explanation": "Transkripcija (opciono)",
     "example": "Primer (opciono)",
     "addVariant": "Dodaj još jedan prevod",
     "applyManual": "Prikaži prevod",
@@ -72,7 +72,21 @@
     "createTraining": "Napravi novu vežbu",
     "addWord": "Dodaj reč",
     "trainingFailed": "Vežba nije sačuvana. Pokušajte ponovo.",
-    "inTraining": "U vežbi"
+    "inTraining": "U vežbi",
+    "transcription": "Transkripcija",
+    "edit": "Izmeni",
+    "word": "Reč",
+    "examples": "Primeri",
+    "addTranslation": "Dodaj još jedan prevod",
+    "removeTranslation": "Obriši prevod",
+    "duplicate": "Ova reč već postoji u rečniku",
+    "editFailed": "Izmene nisu sačuvane. Pokušajte ponovo.",
+    "sort": "Sortiranje",
+    "sort_alpha": "Po abecedi",
+    "sort_scoreAsc": "Po znanju: prvo slabije",
+    "sort_scoreDesc": "Po znanju: prvo bolje",
+    "sort_trainedFirst": "Prvo reči iz vežbi",
+    "sort_trainedLast": "Prvo reči van vežbi"
   },
   "train": {
     "title": "Vežba",
@@ -99,7 +113,12 @@
     "knowledge": "Nivo znanja",
     "start": "Počni vežbu",
     "exclude": "Isključi iz vežbe",
-    "average": "prosek"
+    "average": "prosek",
+    "hardWords": "Teške reči",
+    "mistakes": "Greške",
+    "retryAsk": "Vežbati samo ove reči?",
+    "retryYes": "Da, vežbaj",
+    "retryDone": "Ponovljena vežba je završena"
   },
   "study": {
     "title": "Učenje",

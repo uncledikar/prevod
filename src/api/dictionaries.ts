@@ -575,6 +575,92 @@ export async function removeEntryFromTraining(trainingId: string, entryId: strin
   })
 }
 
+export async function updateDictionaryWord(input: {
+  entryId: string
+  sourceText: string
+  variants: Array<{ id: string; translation: string; transcription: string; examples: string[] }>
+}): Promise<void> {
+  const snapshot = readDictionaryCache()
+  const current = snapshot.entries.find((entry) => entry.id === input.entryId)
+  if (!current) throw new Error('Missing word')
+  const sourceText = capitalizeFirstWord(input.sourceText)
+  const normalized = normalizeSourceText(sourceText)
+  if (!sourceText) throw new Error('Missing word')
+  const duplicate = snapshot.entries.some(
+    (entry) =>
+      entry.id !== current.id && entry.dictionaryId === current.dictionaryId && entry.sourceNormalized === normalized,
+  )
+  if (duplicate) throw new Error('duplicate')
+
+  const now = Date.now()
+  const previous = new Map(snapshot.translations.filter((row) => row.entryId === current.id).map((row) => [row.id, row]))
+  const nextTranslations: DictionaryTranslation[] = []
+  const seen = new Set<string>()
+  for (const variant of input.variants) {
+    const translation = capitalizeFirstWord(variant.translation)
+    if (!translation) continue
+    const key = translation.toLocaleLowerCase()
+    if (seen.has(key)) continue
+    seen.add(key)
+    const existing = previous.get(variant.id)
+    nextTranslations.push({
+      id: existing?.id ?? createId(),
+      entryId: current.id,
+      translationText: translation,
+      explanation: variant.transcription.trim() || null,
+      examples: variant.examples.map((item) => item.trim()).filter(Boolean),
+      createdAt: existing?.createdAt ?? now,
+    })
+  }
+  if (nextTranslations.length === 0) throw new Error('Missing translation')
+
+  const entry: DictionaryEntry = { ...current, sourceText, sourceNormalized: normalized, updatedAt: now }
+  const keptIds = new Set(nextTranslations.map((row) => row.id))
+  const removedIds = [...previous.keys()].filter((id) => !keptIds.has(id))
+
+  patchDictionaryCache((cache) => ({
+    ...cache,
+    entries: cache.entries.map((row) => (row.id === entry.id ? entry : row)),
+    translations: [...cache.translations.filter((row) => row.entryId !== entry.id), ...nextTranslations],
+  }))
+  bumpData()
+
+  try {
+    await enqueue(entry.id, async () => {
+      const userId = await requireUserId()
+      const { error: entryError } = await supabase
+        .from('dictionary_entries')
+        .update({
+          source_text: entry.sourceText,
+          source_normalized: entry.sourceNormalized,
+          updated_at: toIso(now),
+        })
+        .eq('id', entry.id)
+      if (entryError) throw entryError
+      if (removedIds.length) {
+        const { error } = await supabase.from('dictionary_translations').delete().in('id', removedIds)
+        if (error) throw error
+      }
+      const { error: trError } = await supabase.from('dictionary_translations').upsert(
+        nextTranslations.map((translation) => ({
+          id: translation.id,
+          entry_id: entry.id,
+          user_id: userId,
+          translation_text: translation.translationText,
+          explanation: translation.explanation,
+          examples: translation.examples,
+        })),
+        { onConflict: 'id' },
+      )
+      if (trError) throw trError
+    })
+  } catch (error) {
+    writeDictionaryCache(snapshot)
+    bumpData()
+    throw error
+  }
+}
+
 export async function deleteEntry(entryId: string): Promise<void> {
   const snapshot = readDictionaryCache()
   deletedEntryIds.add(entryId)

@@ -10,7 +10,7 @@ import { useAuthStore } from '../store/authStore'
 import { useSettingsStore } from '../store/settingsStore'
 import { LANGS, type Lang } from '../types/models'
 import { compareSourceText, lastStudyLang, rememberDictionaryLang } from '../utils/languages'
-import { patchUiSession, readDictionaryUi } from '../utils/uiSession'
+import { DICTIONARY_SORTS, patchUiSession, readDictionaryUi, type DictionarySort } from '../utils/uiSession'
 
 export function DictionaryPage() {
   const { t } = useTranslation()
@@ -21,13 +21,14 @@ export function DictionaryPage() {
   const [pickedLang, setPickedLang] = useState<Lang>(() => lastStudyLang(nativeLang))
   const [query, setQuery] = useState(() => restored?.query ?? '')
   const [openId, setOpenId] = useState<string | null>(() => restored?.openId ?? null)
+  const [sort, setSort] = useState<DictionarySort>(() => restored?.sort ?? 'alpha')
 
   useEffect(() => {
     if (!userId) return
     patchUiSession(userId, {
-      dictionary: { query, openId },
+      dictionary: { query, openId, sort },
     })
-  }, [userId, query, openId])
+  }, [userId, query, openId, sort])
 
   const availableLangs = useMemo(() => {
     void cache
@@ -36,6 +37,11 @@ export function DictionaryPage() {
   }, [cache, nativeLang])
 
   const sourceLang = availableLangs.includes(pickedLang) ? pickedLang : (availableLangs[0] ?? pickedLang)
+
+  const trained = useMemo(() => {
+    void cache
+    return trainedEntryIds()
+  }, [cache])
 
   const items = useMemo(() => {
     void cache
@@ -48,13 +54,18 @@ export function DictionaryPage() {
             item.translations.some((tr) => tr.translationText.toLocaleLowerCase().includes(q)),
         )
       : list
-    return filtered.sort((a, b) => compareSourceText(a.entry.sourceText, b.entry.sourceText, sourceLang))
-  }, [cache, nativeLang, sourceLang, query])
-
-  const trained = useMemo(() => {
-    void cache
-    return trainedEntryIds()
-  }, [cache])
+    const alpha = (a: (typeof filtered)[number], b: (typeof filtered)[number]) =>
+      compareSourceText(a.entry.sourceText, b.entry.sourceText, sourceLang)
+    return filtered.sort((a, b) => {
+      if (sort === 'scoreAsc') return a.entry.knowledgeScore - b.entry.knowledgeScore || alpha(a, b)
+      if (sort === 'scoreDesc') return b.entry.knowledgeScore - a.entry.knowledgeScore || alpha(a, b)
+      if (sort === 'trainedFirst' || sort === 'trainedLast') {
+        const diff = Number(trained.has(b.entry.id)) - Number(trained.has(a.entry.id))
+        return (sort === 'trainedFirst' ? diff : -diff) || alpha(a, b)
+      }
+      return alpha(a, b)
+    })
+  }, [cache, nativeLang, sourceLang, query, sort, trained])
 
   const selected = items.find((item) => item.entry.id === openId) ?? null
 
@@ -95,6 +106,26 @@ export function DictionaryPage() {
               placeholder={t('dict.search')}
             />
           </div>
+        </div>
+      ) : null}
+
+      {availableLangs.length > 0 ? (
+        <div className="field">
+          <label className="sr-only" htmlFor="dict-sort">
+            {t('dict.sort')}
+          </label>
+          <select
+            id="dict-sort"
+            className="lang-select"
+            value={sort}
+            onChange={(e) => setSort(e.target.value as DictionarySort)}
+          >
+            {DICTIONARY_SORTS.map((option) => (
+              <option key={option} value={option}>
+                {t(`dict.sort_${option}`)}
+              </option>
+            ))}
+          </select>
         </div>
       ) : null}
 

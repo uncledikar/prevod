@@ -147,7 +147,9 @@ export function StudyPage() {
               {item.translations.map((tr) => (
                 <li key={tr.id}>
                   <span className="study-translation">{tr.translationText}</span>
-                  {tr.explanation ? <span className="meta study-note">{tr.explanation}</span> : null}
+                  {tr.explanation ? (
+                    <span className="meta study-note study-transcription">{tr.explanation}</span>
+                  ) : null}
                   {(tr.examples ?? []).map((example, i) => (
                     <span key={i} className="meta study-note study-example">
                       {example}

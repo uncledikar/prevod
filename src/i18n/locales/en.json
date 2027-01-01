@@ -42,7 +42,7 @@
     "manualTitle": "Enter the translation",
     "manualHint": "MVP mode: type the translation yourself. Later this step will call the AI.",
     "variant": "Translation",
-    "explanation": "Explanation (optional)",
+    "explanation": "Transcription (optional)",
     "example": "Example (optional)",
     "addVariant": "Add another translation",
     "applyManual": "Show translation",
@@ -72,7 +72,21 @@
     "createTraining": "Create a new training",
     "addWord": "Add word",
     "trainingFailed": "Could not save the training. Please try again.",
-    "inTraining": "In a training"
+    "inTraining": "In a training",
+    "transcription": "Transcription",
+    "edit": "Edit",
+    "word": "Word",
+    "examples": "Examples",
+    "addTranslation": "Add another translation",
+    "removeTranslation": "Remove translation",
+    "duplicate": "This word is already in the dictionary",
+    "editFailed": "Could not save the changes. Please try again.",
+    "sort": "Sort",
+    "sort_alpha": "Alphabetical",
+    "sort_scoreAsc": "Knowledge: weakest first",
+    "sort_scoreDesc": "Knowledge: strongest first",
+    "sort_trainedFirst": "Words in trainings first",
+    "sort_trainedLast": "Words without trainings first"
   },
   "train": {
     "title": "Training",
@@ -99,7 +113,12 @@
     "knowledge": "Knowledge score",
     "start": "Start training",
     "exclude": "Exclude from training",
-    "average": "average"
+    "average": "average",
+    "hardWords": "Hard words",
+    "mistakes": "Mistakes",
+    "retryAsk": "Train only on these words?",
+    "retryYes": "Yes, train",
+    "retryDone": "Retry training finished"
   },
   "study": {
     "title": "Study",

@@ -21,9 +21,13 @@ export type TranslateUiState = {
   saveOpen: boolean
 }
 
+export const DICTIONARY_SORTS = ['alpha', 'scoreAsc', 'scoreDesc', 'trainedFirst', 'trainedLast'] as const
+export type DictionarySort = (typeof DICTIONARY_SORTS)[number]
+
 export type DictionaryUiState = {
   query: string
   openId: string | null
+  sort: DictionarySort
 }
 
 export type TrainCardState = {
@@ -51,6 +55,7 @@ export type TrainUiState = {
   persisted: boolean
   aborted: boolean
   saveError: string | null
+  retry: boolean
 }
 
 export type StudyUiState = {
@@ -156,9 +161,11 @@ function parseTranslate(value: unknown): TranslateUiState | undefined {
 function parseDictionary(value: unknown): DictionaryUiState | undefined {
   if (!value || typeof value !== 'object') return undefined
   const row = value as Record<string, unknown>
+  const sort = DICTIONARY_SORTS.find((item) => item === row.sort) ?? 'alpha'
   return {
     query: asString(row.query),
     openId: typeof row.openId === 'string' && row.openId ? row.openId : null,
+    sort,
   }
 }
 
@@ -215,6 +222,7 @@ function parseTrain(value: unknown): TrainUiState | null | undefined {
     persisted: asBoolean(row.persisted),
     aborted: asBoolean(row.aborted),
     saveError: typeof row.saveError === 'string' ? row.saveError : null,
+    retry: asBoolean(row.retry),
   }
 }
 

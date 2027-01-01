@@ -42,7 +42,7 @@
     "manualTitle": "Escribe la traducción",
     "manualHint": "Modo MVP: escribe la traducción tú mismo. Más adelante este paso llamará a la IA.",
     "variant": "Traducción",
-    "explanation": "Explicación (opcional)",
+    "explanation": "Transcripción (opcional)",
     "example": "Ejemplo (opcional)",
     "addVariant": "Añadir otra traducción",
     "applyManual": "Mostrar traducción",
@@ -72,7 +72,21 @@
     "createTraining": "Crear un nuevo entrenamiento",
     "addWord": "Añadir palabra",
     "trainingFailed": "No se pudo guardar el entrenamiento. Inténtalo de nuevo.",
-    "inTraining": "En un entrenamiento"
+    "inTraining": "En un entrenamiento",
+    "transcription": "Transcripción",
+    "edit": "Editar",
+    "word": "Palabra",
+    "examples": "Ejemplos",
+    "addTranslation": "Añadir otra traducción",
+    "removeTranslation": "Eliminar traducción",
+    "duplicate": "Esta palabra ya está en el diccionario",
+    "editFailed": "No se pudieron guardar los cambios. Inténtalo de nuevo.",
+    "sort": "Orden",
+    "sort_alpha": "Alfabético",
+    "sort_scoreAsc": "Aprendizaje: primero las débiles",
+    "sort_scoreDesc": "Aprendizaje: primero las fuertes",
+    "sort_trainedFirst": "Primero las palabras de entrenamientos",
+    "sort_trainedLast": "Primero las palabras sin entrenamiento"
   },
   "train": {
     "title": "Entrenamiento",
@@ -99,7 +113,12 @@
     "knowledge": "Nivel de aprendizaje",
     "start": "Empezar entrenamiento",
     "exclude": "Excluir del entrenamiento",
-    "average": "media"
+    "average": "media",
+    "hardWords": "Palabras difíciles",
+    "mistakes": "Errores",
+    "retryAsk": "¿Entrenar solo estas palabras?",
+    "retryYes": "Sí, entrenar",
+    "retryDone": "Entrenamiento de repaso terminado"
   },
   "study": {
     "title": "Estudio",

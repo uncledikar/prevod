@@ -24,7 +24,7 @@ import { LANGS, type Lang, type StudyItem } from '../types/models'
 import { isLang, lastStudyLang, LANG_FLAGS, rememberStudyLang } from '../utils/languages'
 import { patchUiSession, readTrainUi } from '../utils/uiSession'
 import { scoreTranslation } from '../utils/scoring'
-import { averageKnowledge, pickTrainingItems, promptTranslation } from '../utils/training'
+import { averageKnowledge, hardWords, pickTrainingItems, promptTranslation } from '../utils/training'
 
 type SessionCard = {
   entryId: string
@@ -96,6 +96,7 @@ export function TrainPage() {
   const [saveError, setSaveError] = useState<string | null>(() => restored?.saveError ?? null)
   const [reviews, setReviews] = useState<SessionReview[]>(() => restored?.reviews ?? [])
   const [persisted, setPersisted] = useState(() => restored?.persisted ?? false)
+  const [retry, setRetry] = useState(() => restored?.retry ?? false)
   const [studyKey, setStudyKey] = useState(`${nativeLang}:${sourceLang}`)
   const [creating, setCreating] = useState(false)
   const [trainingName, setTrainingName] = useState('')
@@ -126,6 +127,7 @@ export function TrainPage() {
         persisted,
         aborted: false,
         saveError,
+        retry,
       },
     })
   }, [
@@ -142,6 +144,7 @@ export function TrainPage() {
     reviews,
     persisted,
     saveError,
+    retry,
   ])
 
   function resetSession() {
@@ -156,6 +159,7 @@ export function TrainPage() {
     setDone(false)
     setSaving(false)
     setSaveError(null)
+    setRetry(false)
   }
 
   function chooseLanguage(lang: Lang) {
@@ -163,12 +167,7 @@ export function TrainPage() {
     setParams({ lang }, { replace: true })
   }
 
-  function start(items: StudyItem[]) {
-    const nextCards: SessionCard[] = pickTrainingItems(items).map((item) => ({
-      entryId: item.entry.id,
-      prompt: promptTranslation(item),
-      expected: item.entry.sourceText,
-    }))
+  function begin(nextCards: SessionCard[], isRetry: boolean) {
     if (nextCards.length === 0) return
     setReviews([])
     setPersisted(false)
@@ -181,7 +180,32 @@ export function TrainPage() {
     setDone(false)
     setSaving(false)
     setSaveError(null)
+    setRetry(isRetry)
     window.scrollTo(0, 0)
+  }
+
+  function start(items: StudyItem[]) {
+    begin(
+      pickTrainingItems(items).map((item) => ({
+        entryId: item.entry.id,
+        prompt: promptTranslation(item),
+        expected: item.entry.sourceText,
+      })),
+      false,
+    )
+  }
+
+  function startMistakes() {
+    const wrongIds = new Set(reviews.filter((review) => review.similarity < 0.8).map((review) => review.entryId))
+    const items = pool.filter((item) => wrongIds.has(item.entry.id))
+    begin(
+      items.map((item) => ({
+        entryId: item.entry.id,
+        prompt: promptTranslation(item),
+        expected: item.entry.sourceText,
+      })),
+      true,
+    )
   }
 
   async function submitTraining() {
@@ -227,6 +251,7 @@ export function TrainPage() {
     setDone(false)
     setSaving(false)
     setSaveError(null)
+    setRetry(false)
   }
 
   async function persistCompletedSession(sessionReviews: SessionReview[]) {
@@ -324,6 +349,19 @@ export function TrainPage() {
 
   const detailWord = selectedTraining?.items.find((item) => item.entry.id === detailWordId) ?? null
   const showList = cache !== undefined && !started
+  const hard = hardWords(pool)
+  const mistakes = reviews
+    .filter((review) => review.similarity < 0.8)
+    .map((review) => {
+      const item = pool.find((row) => row.entry.id === review.entryId)
+      const cardForReview = cards.find((row) => row.entryId === review.entryId)
+      return {
+        entryId: review.entryId,
+        word: item?.entry.sourceText ?? cardForReview?.expected ?? '',
+        translation: item?.translations.map((tr) => tr.translationText).join('; ') ?? cardForReview?.prompt ?? '',
+      }
+    })
+    .filter((row) => row.word)
 
   return (
     <PageShell title={t('train.title')} className="train-page">
@@ -395,6 +433,15 @@ export function TrainPage() {
               <span className="dict-word">{t('train.allWords')}</span>
               <Score value={averageKnowledge(pool)} />
             </button>
+            <button
+              type="button"
+              className="dict-item train-row"
+              disabled={hard.length === 0}
+              onClick={() => start(hard)}
+            >
+              <span className="dict-word">{t('train.hardWords')}</span>
+              <Score value={hard.length ? averageKnowledge(hard) : null} />
+            </button>
             {trainings.map((training) => (
               <button
                 key={training.id}
@@ -424,8 +471,8 @@ export function TrainPage() {
           </button>
         </div>
       ) : done ? (
-        <div className="empty">
-          <h2>{t('train.done')}</h2>
+        <div className="empty train-done">
+          <h2>{retry ? t('train.retryDone') : t('train.done')}</h2>
           <p>{counter}</p>
           {saveError ? <p className="meta">{saveError}</p> : null}
           {saveError ? (
@@ -439,14 +486,31 @@ export function TrainPage() {
               {t('train.retrySave')}
             </button>
           ) : null}
+          {!retry && mistakes.length ? (
+            <div className="mistake-block">
+              <h3 className="section-title">{t('train.mistakes')}</h3>
+              <ul className="mistake-list">
+                {mistakes.map((row) => (
+                  <li key={row.entryId}>
+                    <span className="dict-word">{row.word}</span>
+                    {row.translation ? <span className="dict-translation"> — {row.translation}</span> : null}
+                  </li>
+                ))}
+              </ul>
+              <p className="train-retry-ask">{t('train.retryAsk')}</p>
+              <button type="button" className="btn btn-primary" disabled={saving} onClick={startMistakes}>
+                {t('train.retryYes')}
+              </button>
+            </div>
+          ) : null}
           <button
             type="button"
-            className="btn btn-primary"
+            className="btn btn-secondary"
             style={{ marginTop: 16 }}
             disabled={saving}
             onClick={resetSession}
           >
-            {t('train.again')}
+            {retry ? t('train.back') : t('train.again')}
           </button>
         </div>
       ) : card ? (

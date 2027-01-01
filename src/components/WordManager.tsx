@@ -6,11 +6,13 @@ import {
   deleteEntry,
   trainingsForDictionary,
   trainingsForEntry,
+  updateDictionaryWord,
 } from '../api/dictionaries'
 import { useDataStore } from '../store/dataStore'
 import type { StudyItem } from '../types/models'
 import { AddToTrainingModal } from './AddToTrainingModal'
 import { ConfirmDialog } from './ConfirmDialog'
+import { EditWordModal, type EditWordValue } from './EditWordModal'
 import { WordActionsModal } from './WordActionsModal'
 
 type Props = {
@@ -22,9 +24,35 @@ export function WordManager({ item, onClose }: Props) {
   const { t } = useTranslation()
   useDataStore((s) => s.revision)
   const [adding, setAdding] = useState(false)
+  const [editing, setEditing] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [editError, setEditError] = useState<string | null>(null)
   const [deleteId, setDeleteId] = useState<string | null>(null)
+
+  async function saveEdit(value: EditWordValue) {
+    if (!item) return
+    setBusy(true)
+    setEditError(null)
+    try {
+      await updateDictionaryWord({
+        entryId: item.entry.id,
+        sourceText: value.word,
+        variants: value.variants.map((variant) => ({
+          id: variant.id,
+          translation: variant.translation,
+          transcription: variant.transcription,
+          examples: variant.examples.split('\n'),
+        })),
+      })
+      setEditing(false)
+    } catch (err) {
+      console.error('Word edit failed', err)
+      setEditError(err instanceof Error && err.message === 'duplicate' ? t('dict.duplicate') : t('dict.editFailed'))
+    } finally {
+      setBusy(false)
+    }
+  }
 
   async function run(task: () => Promise<void>) {
     setBusy(true)
@@ -46,10 +74,15 @@ export function WordManager({ item, onClose }: Props) {
   return (
     <>
       <WordActionsModal
-        open={!!item && !adding}
+        open={!!item && !adding && !editing}
         word={item?.entry.sourceText ?? ''}
+        translations={item?.translations ?? []}
         trainings={memberships}
         onClose={onClose}
+        onEdit={() => {
+          setEditError(null)
+          setEditing(true)
+        }}
         onAdd={() => {
           setError(null)
           setAdding(true)
@@ -59,6 +92,14 @@ export function WordManager({ item, onClose }: Props) {
           setDeleteId(item.entry.id)
           onClose()
         }}
+      />
+      <EditWordModal
+        open={!!item && editing}
+        item={item}
+        busy={busy}
+        error={editError}
+        onClose={() => setEditing(false)}
+        onSave={(value) => void saveEdit(value)}
       />
       <AddToTrainingModal
         open={!!item && adding}

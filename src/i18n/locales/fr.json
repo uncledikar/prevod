@@ -42,7 +42,7 @@
     "manualTitle": "Saisissez la traduction",
     "manualHint": "Mode MVP : saisissez la traduction vous-même. Plus tard, cette étape appellera l’IA.",
     "variant": "Traduction",
-    "explanation": "Explication (facultatif)",
+    "explanation": "Transcription (facultatif)",
     "example": "Exemple (facultatif)",
     "addVariant": "Ajouter une autre traduction",
     "applyManual": "Afficher la traduction",
@@ -72,7 +72,21 @@
     "createTraining": "Créer un nouvel entraînement",
     "addWord": "Ajouter le mot",
     "trainingFailed": "Impossible d’enregistrer l’entraînement. Réessayez.",
-    "inTraining": "Dans un entraînement"
+    "inTraining": "Dans un entraînement",
+    "transcription": "Transcription",
+    "edit": "Modifier",
+    "word": "Mot",
+    "examples": "Exemples",
+    "addTranslation": "Ajouter une autre traduction",
+    "removeTranslation": "Supprimer la traduction",
+    "duplicate": "Ce mot est déjà dans le dictionnaire",
+    "editFailed": "Impossible d’enregistrer les modifications. Réessayez.",
+    "sort": "Tri",
+    "sort_alpha": "Alphabétique",
+    "sort_scoreAsc": "Maîtrise : les plus faibles d’abord",
+    "sort_scoreDesc": "Maîtrise : les plus fortes d’abord",
+    "sort_trainedFirst": "Mots des entraînements d’abord",
+    "sort_trainedLast": "Mots sans entraînement d’abord"
   },
   "train": {
     "title": "Entraînement",
@@ -99,7 +113,12 @@
     "knowledge": "Niveau d’apprentissage",
     "start": "Commencer l’entraînement",
     "exclude": "Exclure de l’entraînement",
-    "average": "moyenne"
+    "average": "moyenne",
+    "hardWords": "Mots difficiles",
+    "mistakes": "Erreurs",
+    "retryAsk": "S’entraîner uniquement sur ces mots ?",
+    "retryYes": "Oui, s’entraîner",
+    "retryDone": "Entraînement de reprise terminé"
   },
   "study": {
     "title": "Étude",

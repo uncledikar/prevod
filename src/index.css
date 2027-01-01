@@ -136,28 +136,23 @@ button {
 }
 
 .app-header-brand {
-  flex: 1 1 auto;
-  min-width: 0;
-  font-size: 1.2rem;
-  font-weight: 750;
-  letter-spacing: -0.02em;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
   overflow: hidden;
-  text-overflow: ellipsis;
+  clip: rect(0, 0, 0, 0);
   white-space: nowrap;
+  border: 0;
 }
 
-@media (max-width: 520px) {
-  .app-header-brand {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
+.page-title {
+  margin: 4px 0 16px;
+  font-size: 1.45rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 .app-header-actions {
@@ -784,6 +779,26 @@ button {
   gap: 12px;
 }
 
+.train-row:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.train-done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mistake-block {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.train-retry-ask {
+  margin: 16px 0 12px;
+}
+
 .train-row .dict-word {
   min-width: 0;
   overflow-wrap: anywhere;
@@ -932,6 +947,51 @@ button {
 
 .study-example {
   font-style: italic;
+}
+
+.study-transcription {
+  font-style: normal;
+}
+
+.word-details {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.word-details .study-note {
+  display: block;
+  margin-top: 4px;
+}
+
+.edit-variant {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+}
+
+.text-action {
+  align-self: flex-start;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.mistake-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  width: 100%;
+  text-align: left;
+}
+
+.mistake-list li {
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--border);
 }
 
 .study-actions {

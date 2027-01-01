@@ -145,6 +145,7 @@ export function PageShell({ title, pageActions, className, children }: Props) {
   return (
     <div className={className ? `app-shell ${className}` : 'app-shell'}>
       <AppHeader title={title} pageActions={pageActions} />
+      <h1 className="page-title">{title}</h1>
       {children}
     </div>
   )

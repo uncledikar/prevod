@@ -66,6 +66,11 @@ export function pickTrainingItems(items: StudyItem[]): StudyItem[] {
   return weightedOrder(picked).slice(0, SESSION_CAP)
 }
 
+/** Words the user knows poorly: knowledge score below 25. */
+export function hardWords(items: StudyItem[]): StudyItem[] {
+  return words(items).filter((item) => item.entry.knowledgeScore < 25)
+}
+
 /** Weakest words first; equal scores stay in random order. */
 export function orderStudyItems(items: StudyItem[]): StudyItem[] {
   return [...words(items)]

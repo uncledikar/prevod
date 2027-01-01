@@ -1,17 +1,19 @@
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
-import type { Training } from '../types/models'
+import type { DictionaryTranslation, Training } from '../types/models'
 
 type Props = {
   open: boolean
   word: string
+  translations: DictionaryTranslation[]
   trainings: Training[]
+  onEdit: () => void
   onAdd: () => void
   onDelete: () => void
   onClose: () => void
 }
 
-export function WordActionsModal({ open, word, trainings, onAdd, onDelete, onClose }: Props) {
+export function WordActionsModal({ open, word, translations, trainings, onEdit, onAdd, onDelete, onClose }: Props) {
   const { t } = useTranslation()
   if (!open) return null
 
@@ -24,6 +26,23 @@ export function WordActionsModal({ open, word, trainings, onAdd, onDelete, onClo
             ×
           </button>
         </div>
+        <ul className="word-details">
+          {translations.map((tr) => (
+            <li key={tr.id}>
+              <span className="study-translation">{tr.translationText}</span>
+              {tr.explanation ? (
+                <span className="meta study-note">
+                  {t('dict.transcription')}: {tr.explanation}
+                </span>
+              ) : null}
+              {(tr.examples ?? []).map((example, i) => (
+                <span key={i} className="meta study-note study-example">
+                  {example}
+                </span>
+              ))}
+            </li>
+          ))}
+        </ul>
         {trainings.length ? (
           <p className="meta" style={{ margin: 0 }}>
             {t('dict.inTrainings', { names: trainings.map((training) => training.name).join(', ') })}
@@ -34,7 +53,10 @@ export function WordActionsModal({ open, word, trainings, onAdd, onDelete, onClo
           </p>
         )}
         <div className="stack">
-          <button type="button" className="btn btn-primary btn-block" onClick={onAdd}>
+          <button type="button" className="btn btn-primary btn-block" onClick={onEdit}>
+            {t('dict.edit')}
+          </button>
+          <button type="button" className="btn btn-secondary btn-block" onClick={onAdd}>
             {t('dict.addToTraining')}
           </button>
           <button type="button" className="btn btn-danger btn-block" onClick={onDelete}>

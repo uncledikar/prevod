@@ -42,7 +42,7 @@
     "manualTitle": "输入译文",
     "manualHint": "MVP 模式：请自行输入译文。之后这一步会调用 AI。",
     "variant": "译文",
-    "explanation": "说明（可选）",
+    "explanation": "音标（可选）",
     "example": "例句（可选）",
     "addVariant": "再添加一条译文",
     "applyManual": "显示译文",
@@ -72,7 +72,21 @@
     "createTraining": "创建新练习",
     "addWord": "添加单词",
     "trainingFailed": "无法保存练习，请重试。",
-    "inTraining": "已加入练习"
+    "inTraining": "已加入练习",
+    "transcription": "音标",
+    "edit": "编辑",
+    "word": "单词",
+    "examples": "例句",
+    "addTranslation": "再添加一个翻译",
+    "removeTranslation": "删除翻译",
+    "duplicate": "词典里已经有这个词",
+    "editFailed": "无法保存修改，请重试。",
+    "sort": "排序",
+    "sort_alpha": "按字母",
+    "sort_scoreAsc": "按掌握程度：从低到高",
+    "sort_scoreDesc": "按掌握程度：从高到低",
+    "sort_trainedFirst": "练习中的词在前",
+    "sort_trainedLast": "未加入练习的词在前"
   },
   "train": {
     "title": "练习",
@@ -99,7 +113,12 @@
     "knowledge": "掌握程度",
     "start": "开始练习",
     "exclude": "移出练习",
-    "average": "平均"
+    "average": "平均",
+    "hardWords": "难词",
+    "mistakes": "错误",
+    "retryAsk": "只练习这些词吗？",
+    "retryYes": "是，开始练习",
+    "retryDone": "错词练习已完成"
   },
   "study": {
     "title": "学习",
